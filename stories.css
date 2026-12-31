@@ -1,0 +1,199 @@
+/* ============================================================
+   قصص الأنبياء المصوّرة — شاشة الفهرس والقارئ
+   كل الألوان من متغيّرات التطبيق (--bg --card --tx --ac --ln)
+   فتتبع لوحة الألوان وأوضاع النهار والليل تلقائيًا.
+   ============================================================ */
+
+.st-hero{background:linear-gradient(180deg,var(--card),#00000035);border:2px solid var(--ln);
+  border-radius:18px;padding:22px 16px;margin:10px 0;text-align:center;
+  box-shadow:0 2px 10px #0003}
+.st-hero h1{margin:0 0 6px;font:700 30px/1.4 Cairo,system-ui,sans-serif;color:var(--ac);letter-spacing:.2px}
+.st-hero p{margin:0;font:400 15px/1.8 Cairo,system-ui,sans-serif;color:var(--tx);opacity:.85}
+.st-hero .st-k{display:inline-block;margin-top:10px;padding:2px 10px;border-radius:20px;
+  border:1px solid var(--ln);font:600 12px/1.9 Cairo,Amiri,sans-serif;color:var(--ac);opacity:.9}
+
+/* ---------- فهرس ---------- */
+.st-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.st-card{display:block;padding:0;border:1px solid var(--ln);border-radius:16px;overflow:hidden;
+  background:linear-gradient(160deg,var(--card),#00000030);color:var(--tx);text-align:right;
+  font-family:inherit;cursor:pointer;box-shadow:0 2px 8px #0003}
+.st-card:active{transform:translateY(1px)}
+.st-grid.one{grid-template-columns:1fr}
+.st-grid.one .st-ct{aspect-ratio:16/9}
+.st-grid.one .st-card b{font-size:22px;padding-top:11px}
+.st-ct{display:block;position:relative;aspect-ratio:4/3;overflow:hidden;background:#0002}
+.st-ct img{width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .35s ease}
+.st-ct img.ld{opacity:1}
+.st-card b{display:block;padding:9px 11px 0;font:700 18px/1.4 Cairo,system-ui,sans-serif;color:var(--ac)}
+.st-card small{display:block;padding:0 11px;font:400 13px/1.7 Cairo,system-ui,sans-serif;opacity:.8}
+.st-card em{display:block;padding:2px 11px 11px;font:600 11px/1.8 Cairo,Amiri,sans-serif;
+  font-style:normal;color:var(--ac);opacity:.85}
+
+/* ---------- شريط القارئ ---------- */
+.st-bar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:10px;
+  padding:8px 2px;margin:0 0 8px;background:var(--bg);border-bottom:1px solid var(--ln)}
+.st-back{flex:none;width:40px;height:40px;border-radius:12px;border:1px solid var(--ln);
+  background:transparent;color:var(--ac);display:grid;place-items:center;cursor:pointer;padding:0}
+.st-back svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;
+  stroke-linecap:round;stroke-linejoin:round}
+.st-pw{flex:1;height:5px;border-radius:3px;background:#00000040;overflow:hidden}
+.st-pw i{display:block;height:100%;background:linear-gradient(90deg,var(--ln),var(--ac));
+  border-radius:3px;transition:width .3s ease}
+.st-num{flex:none;font:700 13px/1 Cairo,Amiri,sans-serif;color:var(--ac);white-space:nowrap}
+
+/* ---------- الغلاف ---------- */
+.st-cover{position:relative;border-radius:18px;overflow:hidden;border:2px solid var(--ln);
+  box-shadow:0 4px 16px #0005;background:#0002}
+.st-cover img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;opacity:0;transition:opacity .4s ease}
+.st-cover img.ld{opacity:1}
+.st-cover::after{content:'';position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.55) 72%,rgba(0,0,0,.82) 100%)}
+.st-cv{position:absolute;left:0;right:0;bottom:0;padding:16px;text-align:center;z-index:2}
+.st-cv h1{margin:0;font:700 32px/1.3 NRQ,Cairo,system-ui,sans-serif;color:#f3d77a;text-shadow:0 2px 6px #000a}
+.st-cv p{margin:4px 0 0;font:400 15px/1.6 Cairo,system-ui,sans-serif;color:#fff;opacity:.92}
+.st-cv span{display:inline-block;margin-top:9px;padding:3px 11px;border-radius:20px;
+  border:1px solid #c9a43c99;background:#0b3d2a99;font:600 12px/1.7 Cairo,Amiri,sans-serif;color:#f3d77a}
+.st-cta{display:block;width:100%;margin:12px 0 4px;padding:16px;border-radius:16px;cursor:pointer;
+  border:2px solid var(--ac);background:var(--ac);color:var(--bg);font:700 19px/1.4 Cairo,system-ui,sans-serif}
+.st-cta.ghost{background:transparent;color:var(--ac);border-width:1px}
+.st-meta{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+.st-meta span{padding:3px 10px;border-radius:20px;border:1px solid var(--ln);
+  font:600 11.5px/1.8 Cairo,Amiri,sans-serif;color:var(--ac);opacity:.9}
+
+/* ---------- المشهد ---------- */
+.st-scene{margin:0 0 4px}
+.st-plate{margin:0 0 12px;border-radius:16px;overflow:hidden;border:1px solid var(--ln);
+  box-shadow:0 3px 12px #0004;background:#0002}
+.st-plate img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;opacity:0;transition:opacity .4s ease}
+.st-plate img.ld{opacity:1}
+.st-h{margin:6px 0 8px;font:700 22px/1.5 Cairo,system-ui,sans-serif;color:var(--ac)}
+.st-p{margin:0 0 10px;font:400 18px/2 Cairo,system-ui,sans-serif;color:var(--tx)}
+.st-ayah{margin:12px 0;padding:12px 14px;border-radius:14px;border:1px solid var(--ln);
+  border-right:3px solid var(--ac);background:#00000024}
+.st-a{margin:0;font:400 23px/2.1 UHX,AQ,Cairo,system-ui,sans-serif;color:var(--tx);text-align:justify}
+.st-ar{display:flex;align-items:center;gap:8px;margin-top:8px;font:600 12.5px/1.8 Cairo,Amiri,sans-serif;
+  color:var(--ac)}
+.st-ar::before,.st-ar::after{content:'';height:1px;background:var(--ln);opacity:.5;flex:1}
+.st-note{margin:7px 0 0;font:400 14.5px/1.9 Cairo,system-ui,sans-serif;color:var(--tx);opacity:.8}
+body.pd .st-ayah{background:rgba(166,124,31,.08)}
+
+/* ---------- التنقل بين المشاهد ---------- */
+.st-nav{display:flex;gap:8px;margin:14px 0 6px}
+.st-nav button{flex:1;padding:14px 8px;border-radius:14px;cursor:pointer;
+  border:1px solid var(--ln);background:transparent;color:var(--ac);
+  font:700 16px/1.3 Cairo,system-ui,sans-serif}
+.st-nav button.primary{background:var(--ac);color:var(--bg);border-color:var(--ac)}
+.st-nav button:disabled{opacity:.35}
+
+/* ---------- كنز القصة ---------- */
+.st-tt{margin:6px 0 12px;font:700 26px/1.4 Cairo,system-ui,sans-serif;color:var(--ac);text-align:center}
+.st-tt small{display:block;font:400 14px/1.7 Cairo,system-ui,sans-serif;color:var(--tx);opacity:.75;margin-top:4px}
+.st-lessons{list-style:none;margin:0 0 14px;padding:0}
+.st-lessons li{display:flex;gap:10px;align-items:flex-start;padding:12px;margin:8px 0;
+  border-radius:14px;border:1px solid var(--ln);background:#00000020}
+.st-lessons b{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;
+  border:1.5px solid var(--ac);color:var(--ac);font:700 16px/1 Cairo,Amiri,sans-serif}
+.st-lessons span{font:400 16.5px/1.9 Cairo,system-ui,sans-serif;color:var(--tx)}
+.st-q{margin:10px 0;padding:14px;border-radius:14px;border:1px solid var(--ln);background:#00000020;
+  display:flex;flex-direction:column;gap:8px}
+.st-q h4{margin:0 0 2px;font:700 17px/1.6 Cairo,system-ui,sans-serif;color:var(--tx)}
+.st-opt{display:flex;align-items:center;width:100%;min-height:0;height:auto;text-align:right;margin:0;
+  padding:12px 14px;border-radius:12px;line-height:1.45;
+  border:1px solid var(--ln);background:transparent;color:var(--tx);cursor:pointer;
+  font:400 16px/1.65 Cairo,system-ui,sans-serif!important;font-family:Cairo,system-ui,sans-serif!important}
+.st-opt.ok{border-color:#5ad07a;background:#5ad07a22;color:var(--tx)}
+.st-opt.no{border-color:#d06a5a;background:#d06a5a1c;opacity:.75}
+.st-opt:disabled{cursor:default}
+.st-fb{margin:0;font:600 13.5px/1.8 Cairo,Amiri,sans-serif;color:var(--ac)}
+
+/* ---------- الملاحظات ---------- */
+.st-notes textarea{width:100%;min-height:180px;padding:12px;border-radius:14px;
+  border:1px solid var(--ln);background:#00000022;color:var(--tx);
+  font:400 17px/1.9 Cairo,system-ui,sans-serif;resize:vertical}
+.st-notes textarea:focus{outline:2px solid var(--ac);outline-offset:1px}
+.st-saved{margin:8px 0 0;font:600 12.5px/1.8 Cairo,Amiri,sans-serif;color:var(--ac);opacity:0;
+  transition:opacity .3s ease}
+.st-saved.on{opacity:.9}
+
+/* ---------- شارة النموذج ---------- */
+.st-demo{display:block;margin:0 0 10px;padding:9px 12px;border-radius:12px;
+  border:1px dashed var(--ln);background:#00000018;
+  font:600 12.5px/1.7 Cairo,Amiri,sans-serif;color:var(--ac);text-align:center}
+
+@media (max-width:360px){
+  .st-grid{grid-template-columns:1fr}
+  .st-a{font-size:21px}
+}
+
+/* ---------- الملاحظات ---------- */
+.st-lessons.st-nt li{display:block;padding:12px 14px}
+.st-lessons.st-nt span{display:block;font-size:15.5px;line-height:1.95}
+.st-lessons span strong{color:var(--ac);font-weight:700}
+.st-nt span strong::after{content:' — '}
+
+.st-ct{display:block;position:relative}
+.st-pend{display:flex;aspect-ratio:4/3;width:100%;align-items:center;justify-content:center;
+ font:600 13px/1.6 Cairo,system-ui,sans-serif;color:var(--ac);opacity:.75;text-align:center;padding:0 10px}
+
+/* ضمان: زر الألوان يبقى مقروءًا في وضع النهار حتى لو بقيت كلاسة الوضع الليلي على الصفحة */
+body.pd>header #pal,body.pd>header #pal small{color:#a67c1f!important}
+body.pd>header #pal{border-color:#a67c1f88!important}
+
+.st-soon{position:absolute;inset:auto 0 0 0;padding:4px 6px;background:rgba(0,0,0,.62);
+ color:#f3d77a;font:700 11.5px/1.5 Cairo,system-ui,sans-serif;text-align:center}
+.st-ct{overflow:hidden}
+.st-sooncard{opacity:.9}
+
+/* أقواس المصحف: زخرفة في زوايا البطاقة، ما بتنكسر على سطر لحالها */
+.st-ayah{position:relative}
+.st-a{padding:2px 22px}
+.st-a::before,.st-a::after{position:absolute;color:var(--ac);opacity:.5;font-size:24px;line-height:1;pointer-events:none}
+.st-a::before{content:'﴿';top:8px;right:8px}
+.st-a::after{content:'﴾';bottom:8px;left:8px}
+
+/* تكبير الخط: القسم بيتحرّك مع مقياس التطبيق --s (زر A+ / A-) */
+.st-h{font-size:calc(22px * var(--s,1.15))}
+.st-p{font-size:calc(18px * var(--s,1.15))}
+.st-a{font-size:calc(23px * var(--s,1.15))}
+.st-note{font-size:calc(14.5px * var(--s,1.15))}
+.st-tt{font-size:calc(26px * var(--s,1.15))}
+.st-tt small{font-size:calc(14px * var(--s,1.15))}
+.st-lessons span{font-size:calc(16.5px * var(--s,1.15))}
+.st-q h4{font-size:calc(17px * var(--s,1.15))}
+.st-opt{font-size:calc(16px * var(--s,1.15))!important}
+.st-fb{font-size:calc(13.5px * var(--s,1.15))}
+.st-cv h1{font-size:calc(26px * var(--s,1.15))}
+.st-cv p{font-size:calc(15px * var(--s,1.15))}
+.st-cta{font-size:calc(19px * var(--s,1.15))}
+
+body.pd .st-lessons li,body.pd .st-q{background:#ffffffd0;border-color:#cfc3a4}
+body.pd .st-opt{background:#fffef8;border-color:#c9b98f;color:#12301f}
+
+/* ---- landscape: header + scrolling content + nav are three rows, nothing overlaps ---- */
+@media (orientation:landscape){
+  html.ston,html.ston body{height:100dvh;overflow:hidden}
+  html.ston body{display:flex;flex-direction:column;padding-bottom:0!important}
+  html.ston main#app{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;padding-bottom:10px!important;-webkit-overflow-scrolling:touch}
+  html.ston nav#h57bar{position:static!important;bottom:auto!important;left:auto!important;right:auto!important;order:99;flex:0 0 auto}
+  html.ston .st-plate{float:none;width:fit-content;max-width:100%;height:auto;margin:0 auto 10px;border-radius:12px}
+  html.ston .st-plate img{height:34vh;width:auto;max-width:100%;object-fit:contain;margin:0 auto;background:#06110c}
+  html.ston .st-cover img{height:52vh;object-fit:cover}
+  html.ston .st-bar{padding:2px 0 4px;margin:0 0 6px;min-height:26px}
+  html.ston .st-bar *{line-height:1.35}
+  html.ston .st-scene{margin:0;padding:0}
+  html.ston .st-plate{margin:0 auto 6px}
+  html.ston .st-h{margin:0 0 4px}
+  html.ston main#app{-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 14px),transparent 100%);mask-image:linear-gradient(to bottom,#000 calc(100% - 14px),transparent 100%)}
+  html.ston .st-q,html.ston .st-a{line-height:1.6}
+  html.ston .st-st{margin:2px 0 6px;font-size:calc(19px * var(--s,1.15))}
+  html.ston .st-p{margin:0 0 8px}
+}
+
+/* v81 (defect 19): the story name was pinned right by the card's text-align, and the card's gold edge ran
+   into the first and last letters. The name is centred across the full card width, the text block is inset
+   from the frame, and the frame is a single hairline so it can never touch a letter. */
+.st-card{text-align:center!important;border-width:1px!important}
+.st-card b{display:block!important;width:100%!important;box-sizing:border-box!important;text-align:center!important;
+  padding:10px 14px 0!important;font:700 18px/1.5 Cairo,system-ui,sans-serif!important;color:var(--ac)!important}
+.st-card small{text-align:center!important;padding:2px 14px 0!important}
+.st-card em{text-align:center!important;padding:2px 14px 12px!important}

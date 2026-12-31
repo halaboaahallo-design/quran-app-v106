@@ -1,0 +1,36 @@
+/* v90: شاشة «يوم الجمعة» — كل نص بجانبه مصدره ودرجته */
+.frdhead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:2px 0 10px}
+.frdhead b{font:800 21px Cairo,system-ui,sans-serif;color:#f6d98a}
+.frdhead .frdsub2{font:600 11.5px Cairo,system-ui,sans-serif;opacity:.72}
+.frdsec{margin:0 0 6px}
+.frdsec h4{display:flex;align-items:baseline;gap:8px;margin:14px 0 7px;font:700 14.5px Cairo,system-ui,sans-serif;color:#e8ba4b}
+.frdsec h4 i{font:600 11px Cairo,system-ui,sans-serif;font-style:normal;opacity:.7}
+.frdcard{margin:0 0 8px;padding:10px 12px;border:1px solid rgba(232,186,75,.32);border-radius:13px;background:rgba(255,255,255,.035)}
+.frdcard .frdt{font:700 13px Cairo,system-ui,sans-serif;color:#f6d98a;margin-bottom:5px}
+.frdcard .frdx{font:600 14px/1.95 Cairo,system-ui,sans-serif;color:#f4efe3;text-align:right}
+.frdcard .frdn{margin-top:6px;font:600 11.5px/1.7 Cairo,system-ui,sans-serif;color:#e8ba4b;opacity:.9}
+.frdcard .frds{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-top:8px;padding-top:7px;border-top:1px dashed rgba(232,186,75,.22);font:600 11px Cairo,system-ui,sans-serif;opacity:.9}
+.frdcard .frdg{flex:0 0 auto;padding:2px 8px;border-radius:8px;border:1px solid rgba(232,186,75,.55);color:#12241c;background:#e8ba4b;font:700 10.5px Cairo,system-ui,sans-serif}
+body.pd .frdhead b,body.pd .frdsec h4,body.pd .frdcard .frdt{color:#8a6a12}
+body.pd .frdcard .frdx{color:#243a2c}
+body.pd .frdcard{border-color:rgba(138,106,28,.35);background:rgba(255,255,255,.55)}
+body.pd .frdcard .frdn{color:#7a5c16}
+body.pd .frdcard .frds{border-top-color:rgba(138,106,28,.25)}
+body.pd .frdcard .frdg{background:rgba(138,106,28,.14);border-color:rgba(138,106,28,.55);color:#7a5c16}
+/* v90: بند «ذكر يوم الجمعة» — زر تم */
+.frddk .frddone{margin-top:9px;width:100%;height:38px;border-radius:11px;border:1px solid rgba(232,186,75,.55);
+ background:transparent;color:#f6d98a;font:700 12.5px Cairo,system-ui,sans-serif}
+.frddk .frddone.on{background:#e8ba4b;color:#12241c;border-color:#e8ba4b}
+body.pd .frddk .frddone{border-color:rgba(138,106,28,.55);color:#7a5c16}
+body.pd .frddk .frddone.on{background:#c79a30;color:#fff;border-color:#c79a30}
+/* v90frm: قاعدة مؤمن — نفس إطار بطاقة الأذكار على كل بطاقة في أي قائمة أو قسم.
+   الشريحة 210 والباند 26px زي بطاقة الأذكار بالظبط، والمحتوى جوّه حدود الإطار. */
+#app .frdcard{display:block!important;box-sizing:border-box!important;border:26px solid transparent!important;
+  border-radius:0!important;background:transparent!important;box-shadow:none!important;
+  padding:4px 10px!important;margin:0 0 10px!important}
+body.pg #app .frdcard{border-image:url(assets/adhkar2/frames/frame-green.png) 210 fill / 26px / 0 stretch!important}
+body.pn #app .frdcard{border-image:url(assets/adhkar2/frames/frame-night.png) 210 fill / 26px / 0 stretch!important}
+body.pp #app .frdcard{border-image:url(assets/adhkar2/frames/frame-purple.png) 210 fill / 26px / 0 stretch!important}
+body.pd #app .frdcard{border-image:url(assets/adhkar2/frames/frame-sky.png) 210 fill / 26px / 0 stretch!important}
+#app .frdcard .frds{border-top:1px dashed rgba(232,186,75,.28)!important}
+body.pd #app .frdcard .frds{border-top-color:rgba(138,106,28,.28)!important}

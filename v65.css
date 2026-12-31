@@ -1,0 +1,1092 @@
+/* v65t — هيرو أخضر ينطوي + ورقة داخلية بلون الثيم + شريط سفلي مثبّت */
+/* ورقة لكل ثيم: النهاري والليلي والبنفسجي كانوا شفافين */
+body.pg{--paper:#f6f0eb;--paper-ink:#1e2a22;--paper-edge:rgba(166,124,31,.45)}
+body.pd{--paper:#fdf8ee;--paper-ink:#16281f;--paper-edge:rgba(166,124,31,.40)}
+body.pp{--paper:#2a1a45;--paper-ink:#f3ecd2;--paper-edge:rgba(232,186,75,.32)}
+body.pn{--paper:#12171c;--paper-ink:#eceae4;--paper-edge:rgba(232,186,75,.26)}
+#h57{--col:0}
+
+/* ===== الهيرو: هيدر + صفحة المصحف + التاريخ، ينطوي مع السكرول ===== */
+#h57 .v65hero{flex:0 0 auto;height:calc(148px - 86px*var(--col));min-height:0;
+  transition:height .18s cubic-bezier(.2,.7,.3,1);
+  display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;
+  gap:calc(6px - 6px*var(--col));overflow:hidden;position:relative}
+#h57 .v65hero>.hd{order:0}
+#h57 .v65hero>.v65mush{order:1}
+#h57 .v65hero>.date{order:2}
+#h57 .v65mush{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;cursor:pointer;
+  opacity:calc(1 - 1.7*var(--col));transform:scale(calc(1 - .10*var(--col)));transform-origin:50% 42%}
+#h57 .v65mush img{height:100%;width:auto;max-width:100%;object-fit:contain;border-radius:5px;
+  box-shadow:0 10px 24px -12px rgba(0,0,0,.85),0 0 0 1px rgba(232,186,75,.42),0 0 0 6px rgba(0,0,0,.10)}
+
+/* الهيدر ينطوي، والتاريخ يختفي */
+#h57 .hd{height:calc(40px - 6px*var(--col));transition:none}
+#h57 .date{height:calc(28px*(1 - var(--col)));min-height:0;flex:0 0 auto;
+  opacity:calc(1 - var(--col));overflow:hidden;transition:height .18s ease,opacity .18s ease}
+#h57 .palp,#h57 .menu{height:calc(38px - 6px*var(--col))}
+#h57 .palp span{opacity:1}
+
+/* اللوجو + الاسم جنبه، في الحالتين */
+#h57 .brand{flex-direction:row!important;align-items:center;gap:8px}
+#h57 .brand .lg{display:block;height:calc(42px - 8px*var(--col));width:auto;flex:0 0 auto;
+  aspect-ratio:1/1;object-fit:contain}
+#h57 .brand .tx{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;line-height:1;gap:2px}
+#h57 .brand .tx b{font:700 calc(20px - 1px*var(--col))/1 ArefRuqaa,Cairo,serif;color:var(--gold-hi,#f6d98a);
+  text-shadow:0 1px 0 rgba(0,0,0,.55)}
+#h57 .brand .tx small{font:500 calc(10.5px - 1px*var(--col))/1 Cairo;color:var(--ink-2,rgba(255,255,255,.90));letter-spacing:.3px}
+body.pd #h57 .brand .tx b{color:#6b5115;text-shadow:0 1px 0 rgba(255,255,255,.8)}
+
+/* شريحة المدينة: على الغامق شريحة غامقة، وعلى النهاري شريحة فاتحة بنص غامق */
+#h57 .date .loc{background:rgba(0,0,0,.34);border:1px solid rgba(232,186,75,.35);border-radius:999px;
+  padding:2px 8px 2px 7px;color:var(--gold-hi,#f6d98a)}
+#h57 .date .loc svg{stroke:var(--gold-hi,#f6d98a)}
+body.pd #h57 .date .loc{background:rgba(255,255,255,.92);border-color:rgba(166,124,31,.45);color:#5f4a12}
+body.pd #h57 .date .loc svg{stroke:#5f4a12}
+
+/* ===== الورقة الداخلية ===== */
+#h57 .sheet{flex:1;min-height:0;display:flex;flex-direction:column;gap:7px;
+  background:var(--paper);border-radius:16px;padding:8px;
+  box-shadow:inset 0 0 0 1px var(--paper-edge),0 8px 18px -10px rgba(0,0,0,.5);
+  overflow:hidden;margin:0 1px}
+
+/* ===== الشريط السفلي مثبّت، والمحتوى له هامش بقدره ===== */
+#h57 nav.tabs{position:fixed!important;top:auto!important;left:15px!important;right:15px!important;
+  bottom:calc(env(safe-area-inset-bottom) + 10px)!important;z-index:60!important}
+#h57{padding-bottom:calc(env(safe-area-inset-bottom) + var(--navh,62px) + 13px)}
+
+/* ===== النهاري: الذهبي الغامق لازم يعدّي 4.5 على الأبيض والورقة ===== */
+body.pd #h57 .ct,body.pd #h57 .dl,body.pd #h57 .dr,body.pd #h57 .palp,body.pd #h57 .tab.on{color:#6b5115!important}
+
+/* ===== الأفقي: الهيرو يبدأ منطوي عشان المحتوى يوصل ===== */
+@media (max-height:520px){
+  #h57 .v65hero{height:56px!important}
+  #h57 .v65mush{display:none!important}
+  #h57 .date{display:none!important}
+  #h57 .sheet{overflow-y:auto}
+  #h57 .grid{flex:0 0 auto!important;grid-template-columns:repeat(4,1fr)!important;grid-template-rows:repeat(2,140px)!important;padding-bottom:8px}
+  #h57{padding-bottom:calc(env(safe-area-inset-bottom) + 68px)}
+  #h57 nav.tabs{height:50px!important}
+}
+
+/* ===== عناوين أقسام المكتبة: 3.81 → 4.86:1 ===== */
+body.pg .sech{color:#fdf3d0!important;border-bottom-color:rgba(201,164,60,.55)!important}
+
+/* ===== v65t: شبكة V1 — بلاطة عريضة بنسبة 1.33 بأقواسنا ===== */
+#h57 .grid{grid-template-columns:1fr 1fr!important;
+  grid-template-rows:repeat(4,121px)!important;gap:10px 19px!important;
+  margin-left:-15px!important;margin-right:-15px!important}
+#h57 .card{padding:6px 8px}
+
+/* نهاري: البلاطة تفصل عن الورقة (تباين مقيس) */
+body.pd #h57 .sil .fill{fill:#efe3d4}
+body.pd #h57 .sil .edge{stroke:#7a5c16;stroke-width:2.2}
+body.pd #h57 .sil .orn{stroke:#8a6a1c;opacity:.50}
+body.pd #h57 .sil .orn2{stroke:#8a6a1c;opacity:.30}
+body.pd #h57 .sil .ornf{fill:#8a6a1c;opacity:.50}
+body.pd #h57 .ct{color:#5b430f!important;text-shadow:none}
+
+/* ===== v65t: معاينة المصحف M1 — من شريط السورة لآخر آية كاملة، بلا تدرّج ===== */
+#h57 .v65mush{background:#fff;border-radius:0!important;overflow:hidden}
+#h57 .v65mush img{width:100%!important;height:100%!important;object-fit:contain!important;
+  object-position:50% 50%!important;border-radius:0!important;box-shadow:none!important;
+  -webkit-mask-image:none!important;mask-image:none!important}
+#h57 .v65mush:before,#h57 .v65mush:after{display:none!important;content:none!important}
+
+/* ===== v65t: الأفقي — أربعة أعمدة صفّين، والورقة بتسكرول ===== */
+@media (max-height:520px){
+  #h57 .grid{grid-template-columns:repeat(4,1fr)!important;
+    grid-template-rows:repeat(2,140px)!important;gap:10px 12px!important;
+    margin-left:0!important;margin-right:0!important}
+  #h57 .card{padding:4px 6px}
+  #h57 .sheet>.grid{order:-1!important}
+  #h57 .sheet>.dua,#h57 .sheet>.due{order:2!important}
+}
+
+/* ===== v65t: قص هامش كانفس الصفحة (40px من كل جنب) وتكبير ~8% — ولا بكسل حبر ينقص ===== */
+html.rd body .mimgp .pgbox{overflow:hidden}
+html.rd body .mimgp .pgbox img{transform:scale(1.08);transform-origin:50% 50%}
+
+/* ===== v65u — نقطة ١: الهيرو صار شريط «تابع القراءة» الرفيع (الخيار A اللي اختاره) ===== */
+#h57 .v65mush{display:flex!important;align-items:center!important;gap:10px!important;width:auto!important;
+  height:52px!important;min-height:0!important;max-height:52px!important;margin:8px 0 0!important;
+  padding:0 14px!important;border-radius:14px!important;background:rgba(255,255,255,.10)!important;
+  border:1px solid rgba(230,194,90,.5)!important;box-shadow:none!important;overflow:visible!important;position:relative!important}
+#h57 .v65mush img{display:none!important}
+#h57 .v65mush .ct{font:700 14px/1 Cairo,system-ui,sans-serif;color:inherit;white-space:nowrap}
+#h57 .v65mush .cs{margin-inline-start:auto;font:600 13px/1 Cairo,system-ui,sans-serif;color:#f6d98a;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:52%}
+#h57 .v65mush .cc{font:700 20px/1 Cairo,system-ui,sans-serif;color:#f6d98a}
+body.pd #h57 .v65mush{background:rgba(20,40,30,.05)!important;border-color:#c9a43c!important}
+body.pd #h57 .v65mush .cs,body.pd #h57 .v65mush .cc{color:#7a5c16}
+body.pn #h57 .v65mush,body.pp #h57 .v65mush{background:rgba(255,255,255,.06)!important}
+
+/* ===== v65u — نقطة ٢: قائمة الهيدر طبقة فوق الرئيسية، بنفس بطاقات الأقواس الثمانية ===== */
+#h58sec{position:fixed;inset:0;z-index:80;overflow:auto;-webkit-overflow-scrolling:touch;
+  background:#0b3d2a;padding:calc(env(safe-area-inset-top) + 16px) 14px calc(env(safe-area-inset-bottom) + 96px)}
+body.pn #h58sec{background:#0b0d10}body.pp #h58sec{background:#2a1a45}body.pd #h58sec{background:#f7f2e6}
+#h58sec .hd2{display:flex;align-items:center;justify-content:space-between;margin:0 2px 12px;color:#f3ecd2}
+body.pd #h58sec .hd2{color:#123f2e}
+#h58sec .hd2 b{font:700 18px Cairo,system-ui,sans-serif}
+#h58sec .hd2 .x{width:40px;height:40px;border-radius:12px;border:1px solid rgba(230,194,90,.6);
+  background:transparent;color:#f6d98a;font:700 22px/1 Cairo,system-ui,sans-serif;cursor:pointer}
+body.pd #h58sec .hd2 .x{color:#7a5c16;border-color:#c9a43c}
+#h58sec .sech2{font:700 15px Cairo,system-ui,sans-serif;color:#f6d98a;margin:18px 4px 8px}
+body.pd #h58sec .sech2{color:#7a5c16}
+#h58sec .seclist{display:flex;flex-direction:column;gap:8px}
+#h58sec .secrow{display:flex!important;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;
+  background:rgba(255,255,255,.07);border:1px solid rgba(230,194,90,.28);cursor:pointer}
+body.pd #h58sec .secrow{background:rgba(20,40,30,.05);border-color:rgba(166,124,31,.35)}
+#h58sec .secic{flex:none;color:#f6d98a;display:flex}body.pd #h58sec .secic{color:#7a5c16}
+#h58sec .sectx{flex:1;min-width:0}
+#h58sec .sectx b{display:block;font:700 14px Cairo,system-ui,sans-serif;color:#fff}
+body.pd #h58sec .sectx b{color:#123f2e}
+#h58sec .sectx span{display:block;font:400 12px/1.4 Cairo,system-ui,sans-serif;color:rgba(255,255,255,.7)}
+body.pd #h58sec .sectx span{color:rgba(18,63,46,.7)}
+#h58sec .secchev{flex:none;color:#f6d98a;font-size:14px}
+
+/* ===== v65u — نقطة ٥: صفحة المصحف ملء العرض، وإطارها في حلقة خارج الورق (نقطة ٦) ===== */
+html.rd body .mimgp .pgbox{box-sizing:border-box!important;padding:7px!important;overflow:visible!important;background:transparent!important}
+html.rd body .mimgp .pgbox img{transform:none!important;object-fit:contain!important}
+html.rd body .mimgp .pgbox::after{border-width:7px!important;inset:0!important}
+html.rd body .mimgp .pgscroll{bottom:0!important}
+html.rd #pbar{transition:transform .22s ease,opacity .22s ease}
+html.rd.rdbh #pbar{transform:translateY(112%)!important;opacity:0!important;pointer-events:none!important}
+
+/* ===== v65u — لوحة الألوان داخل القارئ (زر «الألوان» كان ميت) ===== */
+#v65pal{position:fixed;inset:0;z-index:9997;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:18px}
+#v65pal .p{width:100%;max-width:330px;background:#0b3d2a;border:1.5px solid #b8902f;border-radius:16px;padding:16px;color:#f3ecd2;font-family:Cairo,system-ui,sans-serif}
+#v65pal .p b{display:block;text-align:center;font-size:16px;color:#f6d98a;margin-bottom:12px}
+#v65pal .p .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#v65pal .p .row button{height:46px;border-radius:12px;border:1px solid #b8902f;background:transparent;color:#f3ecd2;font:700 14px Cairo,system-ui,sans-serif}
+#v65pal .p .x{margin-top:12px;width:100%;height:44px;border-radius:12px;border:1px solid #b8902f;background:rgba(243,215,122,.14);color:#f6d98a;font:700 15px Cairo,system-ui,sans-serif}
+
+/* ===== v65u — نقطة ٣: شاشة الختمة تعرض عدد الختمات والتقدّم ===== */
+#app .khbig{display:flex;align-items:baseline;justify-content:center;gap:8px;margin:10px 0 4px}
+#app .khbig b{font:800 44px/1 Cairo,system-ui,sans-serif;color:#e6c25a}
+#app .khbig span{font:600 14px Cairo,system-ui,sans-serif;opacity:.85}
+#app .khbar{height:10px;border-radius:6px;background:rgba(255,255,255,.16);overflow:hidden;margin:10px 0 6px}
+#app .khbar i{display:block;height:100%;background:#e6c25a}
+#app .khsub{font:600 13px Cairo,system-ui,sans-serif;opacity:.85;text-align:center;margin-bottom:14px}
+#app .khbtn{display:block;width:100%;height:46px;margin-top:8px;border-radius:12px;border:1.5px solid #b8902f;background:transparent;color:#f3d77a;font:700 15px Cairo,system-ui,sans-serif}
+
+/* v65u: الهيرو بعد حذف صورة الفاتحة: ١٤٨ موسّع ← ٦٢ منطوي، والشريط ما يخفت ولا يصغر */
+#h57 .v65mush{opacity:1!important;transform:none!important;flex:0 0 52px!important}
+html.rd body .mimgp .pgscroll.pgscroll{bottom:0!important}
+html.rd body .mframe.q.mimgp.mimgp{bottom:0!important}
+html.rd body .mframe.q.mimgp.mimgp{height:100vh!important;height:100dvh!important}
+/* v65u: غرفة الشريط السفلي تُعطى للسكرولر، فالورقة ما تنقص ولا ينغطى آخر سطر */
+html.rd body .mimgp .pgscroll.pgscroll{padding-bottom:var(--barh,0px)!important}
+html.rd.rdbh body .mimgp .pgscroll.pgscroll{padding-bottom:0!important}
+html.rd body .mimgp .pgscroll.pgscroll{overflow-x:hidden!important}
+/* v65x: زر الرجوع العايم ما بيظهر في القارئ — القارئ عنده «الرئيسية» في شريطه */
+html.rd #h58back{display:none!important}
+/* v65y: الورقة ما تظهر قبل ما تاخد مقاسها النهائي — أول رسم صح بلا قفزة */
+html.rdwait body .mimgp .pgscroll{visibility:hidden!important}
+/* v65A: شريط القارئ النصي */
+.v65Abar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:center;gap:4px;padding:8px 5px;
+  background:var(--card,#115238);border-bottom:1px solid rgba(201,164,60,.6);direction:rtl}
+.v65Abar .b{flex:1 1 auto;min-width:max-content;white-space:nowrap;font-size:11.5px!important;padding:0 8px!important;box-sizing:border-box;height:40px;border-radius:11px;border:1px solid rgba(243,215,122,.55);
+  background:transparent;color:#f3d77a;font:700 13px Cairo,system-ui,sans-serif;padding:0 8px}
+.v65Abar .b.sm{flex:0 0 46px}
+.v65Abar .b.on{background:#e6c25a;color:#0b3d2a;border-color:#e6c25a}
+.v65Abar .pg{flex:0 0 auto;color:#f3ecd2;font:600 11px Cairo,system-ui,sans-serif;opacity:.85}
+body.pd .v65Abar{background:#f7f2e6;border-bottom-color:#c9a43c}
+body.pd .v65Abar .b{color:#14532d;border-color:rgba(166,124,31,.6)}
+body.pd .v65Abar .pg{color:#14532d}
+body.pd .v65Abar .b.on{background:#e6c25a;color:#0b3d2a}
+#mt .w{cursor:default}
+html.mem #mt .w{cursor:pointer}
+/* v65A: نص القارئ النصي لازم يكون حبر على ورق، مش أبيض على كريم */
+#app .mframe .mtext,#app .mframe .mtext .w,#app .mframe .mtext .av{color:#16281f!important}
+#app .mframe .sbn{color:#0b3d2a!important}
+#app .mframe .an{color:#8a6a12!important;-webkit-text-fill-color:#8a6a12!important}
+/* v88: هيدر الصفحة وأرقام الآيات كانوا ذهبي فاتح على ورق كريمي (#fffdf3) = 1.39 و1.68 — ما بينقروا.
+   الورق نفسه في الأربع ثيمات، فاللون واحد: #8a6a12 = 4.96:1 على #fffdf3. */
+#app .mframe .mhead,#app .mframe .mhead span{color:#8a6a12!important;-webkit-text-fill-color:#8a6a12!important}
+/* v88: رقم الصفحة (.mpn) كان #f3d77a على ورق كريمي = 1.39:1 */
+#app .mframe .mpn{color:#8a6a12!important;-webkit-text-fill-color:#8a6a12!important}
+body.pd #app .mframe .an{border-color:#c9a43c!important}
+body.pn #app .mframe .mtext,body.pn #app .mframe .mtext .w,body.pn #app .mframe .mtext .av,
+body.pp #app .mframe .mtext,body.pp #app .mframe .mtext .w,body.pp #app .mframe .mtext .av{color:#f3ecd2!important}
+body.pn #app .mframe .sbn,body.pp #app .mframe .sbn{color:#f6d98a!important}
+body.pn #app .mframe .an,body.pp #app .mframe .an{color:#8a6a12!important;-webkit-text-fill-color:#8a6a12!important}
+/* v65A: عنوان السورة — ذهبي على أخضر، بهوية التطبيق */
+#app .mframe .sbn{background:#0b3d2a!important;color:#f6d98a!important;border:1px solid #c9a43c!important;
+  border-radius:10px;padding:6px 10px;text-align:center;font-weight:700;margin:2px 0 10px}
+body.pn #app .mframe .sbn,body.pp #app .mframe .sbn{background:#1a1f26!important;color:#f6d98a!important}
+body.pd #app .mframe .sbn{background:#0b3d2a!important;color:#f6d98a!important}
+body.pn .v65Abar,body.pp .v65Abar{background:#141a20;border-bottom-color:#8a6a1c}
+body.pn .v65Abar .b,body.pp .v65Abar .b{color:#f6d98a;border-color:rgba(230,194,90,.55)}
+body.pn .v65Abar .pg,body.pp .v65Abar .pg{color:#f3ecd2}
+body.pn .v65Abar .b.on,body.pp .v65Abar .b.on{background:#e6c25a;color:#141a20}
+/* ===== v65B ===== */
+/* ١) زر الرجوع العايم ما بيظهر في أي شاشة قراءة (صور أو نص) */
+html.rtxt #h58back{display:none!important}
+/* ٢) أزرار شريط النصي: سطر واحد، نفس الارتفاع، ما تطلع برّا حدودها.
+   v65L: min-width:max-content بدل min-width:0 (كان يسمح للنص ينقص عن عرضه فيتقطع),
+   وسقف ١٨٠px للأزرار على الشاشات العريضة، والشريط متمركز. */
+.v65Abar{flex-wrap:nowrap!important;justify-content:center!important;gap:4px!important;padding:8px 5px!important}
+.v65Abar .b{white-space:nowrap!important;height:40px!important;line-height:40px!important;
+  font-size:11.5px!important;padding:0 8px!important;flex:1 1 auto;min-width:max-content;
+  max-width:180px!important;box-sizing:border-box!important;overflow:visible!important;text-overflow:clip!important}
+.v65Abar .b.sm{flex:0 0 40px!important;min-width:40px!important;max-width:40px!important}
+.v65Abar #v65Aimg{flex:1 1 auto}
+.v65Abar .pg{flex:0 0 auto!important;font-size:11px!important;white-space:nowrap!important;text-align:center}
+/* v65C: التسميع بالضبابة — الكلمة المخفية تبان كشكل باهت بدل خط فاضي */
+html.mem #app .mframe .w:not(.e):not(.rv){color:#8f8258!important;-webkit-text-fill-color:#8f8258!important;
+  filter:blur(4.2px);opacity:.52;box-shadow:none!important;text-shadow:none!important;
+  -webkit-user-select:none;user-select:none;cursor:pointer}
+html.mem #app .mframe .w:not(.e):not(.rv) *{filter:blur(4.2px);opacity:.52}
+html.mem body.pn #app .mframe .w:not(.e):not(.rv),html.mem body.pp #app .mframe .w:not(.e):not(.rv){color:#8a8163!important;-webkit-text-fill-color:#8a8163!important;opacity:.45}
+html.mem #app .mframe .w.rv{filter:none!important;opacity:1!important;box-shadow:none!important}
+/* v65C: الرئيسية تضل معروضة لحد ما الصفحة تجهز — ما في فجوة سودا */
+html.rdwait #h57{display:block!important;visibility:visible!important}
+html.rdwait #h57 .sheet{opacity:1!important}
+/* v65D: البسملة بلون نص الثيم (كانت بيضا ثابتة فبتبان شبح بالأخضر وواضحة بالليلي) */
+#app .mframe .bsm{color:#16281f!important;-webkit-text-fill-color:#16281f!important;opacity:1!important}
+body.pn #app .mframe .bsm,body.pp #app .mframe .bsm{color:#f3ecd2!important;-webkit-text-fill-color:#f3ecd2!important}
+body.pd #app .mframe .bsm{color:#16281f!important;-webkit-text-fill-color:#16281f!important}
+/* v65D: نص الليلي والبنفسجي فاتح وواضح — لا رمادي باهت */
+body.pn #app .mframe .mtext,body.pn #app .mframe .mtext .av,body.pn #app .mframe .mtext .w,
+body.pn #app .mframe .mtext .w *{color:#f7f2e6!important;-webkit-text-fill-color:#f7f2e6!important;opacity:1!important}
+body.pp #app .mframe .mtext,body.pp #app .mframe .mtext .av,body.pp #app .mframe .mtext .w,
+body.pp #app .mframe .mtext .w *{color:#f7f2e6!important;-webkit-text-fill-color:#f7f2e6!important;opacity:1!important}
+/* v65E: زر الرجوع العايم ما بيظهر على أي شاشة — لا رئيسية ولا داخلية ولا قارئ */
+#h58back{display:none!important;visibility:hidden!important;pointer-events:none!important}
+/* v65F: شاشة الإعدادات */
+#app .v65set{padding:4px 2px 90px}
+#app .v65set h3{font:700 19px Cairo,system-ui,sans-serif;color:#f6d98a;margin:6px 4px 14px}
+#app .v65set .grp{background:rgba(255,255,255,.06);border:1px solid rgba(230,194,90,.35);border-radius:14px;padding:12px;margin:0 0 12px}
+body.pd #app .v65set .grp{background:rgba(20,40,30,.05);border-color:rgba(166,124,31,.35)}
+#app .v65set .lbl{font:700 13px Cairo,system-ui,sans-serif;color:#f6d98a;margin-bottom:10px}
+body.pd #app .v65set .lbl{color:#7a5c16}
+#app .v65set .pals{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+#app .v65set .pal{display:flex;flex-direction:column;align-items:center;gap:6px;background:transparent;border:1.5px solid transparent;border-radius:12px;padding:6px 2px;color:#f3ecd2;font:600 11px Cairo,system-ui,sans-serif}
+body.pd #app .v65set .pal{color:#123f2e}
+#app .v65set .pal i{width:34px;height:34px;border-radius:50%;border:1.5px solid rgba(230,194,90,.7);display:block}
+#app .v65set .pal.on{border-color:#e6c25a;background:rgba(230,194,90,.15)}
+#app .v65set .pal.on i{box-shadow:0 0 0 2px #e6c25a inset}
+#app .v65set .row{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;color:#f3ecd2;font:600 13px Cairo,system-ui,sans-serif}
+body.pd #app .v65set .row{color:#123f2e}
+#app .v65set .row .val{color:#f6d98a;font:700 15px Cairo,system-ui,sans-serif}
+#app .v65set .b{min-width:52px;height:38px;border-radius:11px;border:1px solid rgba(230,194,90,.6);background:transparent;color:#f6d98a;font:700 14px Cairo,system-ui,sans-serif;padding:0 10px}
+body.pd #app .v65set .b{color:#7a5c16;border-color:#c9a43c}
+#app .v65set .sw{width:52px;height:30px;border-radius:15px;border:1px solid rgba(230,194,90,.6);background:transparent;position:relative;padding:0}
+#app .v65set .sw i{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#8a6a1c;transition:left .15s}
+#app .v65set .sw.on{background:#e6c25a}
+#app .v65set .sw.on i{left:25px;background:#0b3d2a}
+#app .v65set .about .row.sub{font-size:11px;opacity:.75;min-height:0;justify-content:flex-start}
+#h58sh .abt{font:600 13px Cairo,system-ui,sans-serif;color:#f3ecd2;text-align:center;line-height:1.6;padding:4px 0}
+#h58sh .abt span{font-size:11px;opacity:.75}
+body.pd #h58sh .abt{color:#123f2e}
+
+/* v65G: «لم تبدأ ختمة بعد» replaces the zero digit; keep it on one line and quiet, not headline size */
+#app .khbig.khzero{padding:10px 0 4px}
+#app .khbig.khzero b{font:700 22px/1.7 Cairo,system-ui,sans-serif;line-height:1.7;font-weight:700;white-space:nowrap;display:block}
+
+/* v65L: the four buttons of the text reader were clipping («صور الت…», «ت…») at 360px */
+.v65Abar .b{font-size:12px!important;letter-spacing:0}
+.v65Abar .b.sm{flex:0 0 40px;min-width:40px}
+
+/* v65L: cap the growth on wide screens, and label the page number that sat there as a bare digit */
+.v65Abar .b{max-width:180px}
+.v65Abar .pg{white-space:nowrap}
+
+/* v65L final override — one place, highest specificity, so no older block can win */
+body .v65Abar{justify-content:center!important;gap:4px!important;padding:8px 5px!important;flex-wrap:nowrap!important}
+body .v65Abar .b{max-width:180px!important;height:40px!important;line-height:40px!important;
+  font-size:11.5px!important;padding:0 8px!important;min-width:max-content!important;
+  box-sizing:border-box!important;overflow:visible!important;text-overflow:clip!important;
+  white-space:nowrap!important;flex:1 1 auto!important}
+body .v65Abar .b.sm{flex:0 0 40px!important;min-width:40px!important;max-width:40px!important}
+body .v65Abar .pg{flex:0 0 auto!important;font-size:11px!important;white-space:nowrap!important}
+/* wide screens: the bar centres and the buttons stop growing past ~180px of painted width
+   (the computed box adds padding+border, so the flex basis is set a little under the cap) */
+@media (min-width:520px){body .v65Abar .b{flex:0 0 150px!important;max-width:150px!important}}
+
+/* ================= v65O: home identity + gold line (green field, one card fill, double frame B) ================= */
+#h57 .sheet{background:transparent!important;box-shadow:none!important;border-color:transparent!important}
+#h57 .sheet::before,#h57 .sheet::after{display:none!important}
+#h57 .dua{background:var(--card,#0d6f3c)!important;border:1px solid rgba(232,186,75,.40)!important;box-shadow:0 5px 14px rgba(0,0,0,.38)!important;position:relative}
+#h57 .card{background:transparent!important;background-image:none!important;box-shadow:none!important;filter:drop-shadow(0 5px 8px rgba(0,0,0,.42));position:relative}
+#h57 .card .sil .fill{fill:var(--card,#0d6f3c)!important}
+#h57 .card .sil .shade{display:none!important}
+#h57 .card::before,#h57 .card::after{content:none!important;display:none!important}
+#h57 .card .pvfr{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
+/* two large gold rosettes in opposite corners, radial fade in the middle, no tiling */
+#ornL{position:absolute!important;inset:0!important;border-radius:14px;overflow:hidden;pointer-events:none;z-index:0;
+  background-image:none!important;opacity:1!important;-webkit-mask-image:none!important;mask-image:none!important;
+  --orno:.52;--orns:79vw}
+#ornL .o{position:absolute;width:var(--orns);height:var(--orns);max-width:340px;max-height:340px;opacity:var(--orno);
+  -webkit-mask-image:radial-gradient(closest-side,#000 0,rgba(0,0,0,.88) 30%,rgba(0,0,0,.35) 58%,transparent 80%);
+  mask-image:radial-gradient(closest-side,#000 0,rgba(0,0,0,.88) 30%,rgba(0,0,0,.35) 58%,transparent 80%)}
+#ornL .o.a{top:-13%;right:-21%}
+#ornL .o.b{bottom:-9%;left:-21%}
+#ornL .o>i{position:absolute;inset:0;display:block;
+  background-image:linear-gradient(180deg,#c9a227 0%,#d4af37 34%,#e9cb74 72%,#f5e2a4 100%);
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23000' stroke-width='1.6' stroke-linejoin='round'%3E%3Cpath d=%22M32,25 C40.5,19.3 36.67,11.32 32,6 C27.32,11.32 23.5,19.3 32,25 Z%22/%3E%3Cpath d=%22M36.95,27.05 C46.99,29.03 49.93,20.68 50.38,13.62 C43.32,14.07 34.97,17.01 36.95,27.05 Z%22/%3E%3Cpath d=%22M39,32 C44.7,40.5 52.68,36.67 58,32 C52.68,27.32 44.7,23.5 39,32 Z%22/%3E%3Cpath d=%22M36.95,36.95 C34.97,46.99 43.32,49.93 50.38,50.38 C49.93,43.32 46.99,34.97 36.95,36.95 Z%22/%3E%3Cpath d=%22M32,39 C23.5,44.7 27.32,52.68 32,58 C36.67,52.68 40.5,44.7 32,39 Z%22/%3E%3Cpath d=%22M27.05,36.95 C17.01,34.97 14.07,43.32 13.62,50.38 C20.68,49.93 29.03,46.99 27.05,36.95 Z%22/%3E%3Cpath d=%22M25,32 C19.3,23.5 11.32,27.32 6,32 C11.32,36.67 19.3,40.5 25,32 Z%22/%3E%3Cpath d=%22M27.05,27.05 C29.03,17.01 20.68,14.07 13.62,13.62 C14.07,20.68 17.01,29.03 27.05,27.05 Z%22/%3E%3Ccircle cx='32' cy='32' r='3.2'/%3E%3C/g%3E%3C/svg%3E");
+  -webkit-mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-size:100% 100%;mask-repeat:no-repeat}
+/* the travelling gold light: one rasterised conic layer per frame, rotated on the compositor */
+.ring{position:absolute;inset:-2px;border-radius:inherit;overflow:hidden;pointer-events:none;z-index:7;
+  -webkit-mask-image:linear-gradient(#000 0 0),linear-gradient(#000 0 0);
+  -webkit-mask-size:100% 100%,calc(100% - 3px) calc(100% - 3px);
+  -webkit-mask-position:0 0,1.5px 1.5px;-webkit-mask-repeat:no-repeat;-webkit-mask-composite:xor;
+  mask-image:linear-gradient(#000 0 0),linear-gradient(#000 0 0);
+  mask-size:100% 100%,calc(100% - 3px) calc(100% - 3px);
+  mask-position:0 0,1.5px 1.5px;mask-repeat:no-repeat;mask-composite:exclude}
+.ring i{position:absolute;left:50%;top:50%;width:220%;padding-bottom:220%;transform:translate(-50%,-50%);
+  background:conic-gradient(from 0deg,
+    rgba(212,175,55,0) 0deg,rgba(212,175,55,0) 236deg,
+    rgba(212,175,55,.10) 276deg,rgba(212,175,55,.28) 316deg,
+    rgba(246,217,138,.60) 346deg,rgba(255,240,200,.62) 354deg,rgba(246,217,138,.60) 362deg,
+    rgba(212,175,55,.28) 402deg,rgba(212,175,55,.10) 442deg,rgba(212,175,55,0) 482deg);
+  animation:v65spin 7s linear infinite;will-change:transform}
+@keyframes v65spin{from{transform:translate(-50%,-50%) rotate(0deg)}to{transform:translate(-50%,-50%) rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.ring i{animation:none}}
+/* one shared double-frame line for every icon tile in the app (3px 80% + 1.1px 62%, gap 5.5) */
+.v65dbl{position:relative}
+.v65dbl::before{content:'';position:absolute;inset:0;border:3px solid rgba(232,186,75,.80);border-radius:inherit;pointer-events:none;box-sizing:border-box;z-index:1}
+.v65dbl::after{content:'';position:absolute;inset:8.5px;border:1.1px solid rgba(232,186,75,.62);border-radius:max(0px,calc(var(--v65r,10px) - 8.5px));pointer-events:none;box-sizing:border-box;z-index:1}
+/* the ayah tap layer over the mushaf page image */
+#aylayer{position:absolute;inset:0;pointer-events:none;z-index:5}
+#aylayer .ayband{position:absolute;pointer-events:auto;border-radius:5px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#aylayer .ayband.on{background:rgba(232,186,75,.22);box-shadow:0 0 0 1px rgba(232,186,75,.55) inset}
+html.rd body .mframe.q.mimgp #aylayer{display:block!important}
+
+/* ===== v65P: the tafsir sheet is a reading surface: cream paper, dark ink (never green) ===== */
+#tfbox{background:#f7f1e3!important;color:#1b1b1b!important}
+#tfbox *{color:#1b1b1b!important}
+#tfbox .tfstick,#tfbox .rdx{background:#efe7d2!important}
+#tfbox .rdx select,#tfbox .rdx button{background:#fffdf5!important;color:#1b1b1b!important;border:1px solid rgba(120,90,20,.35)!important;border-radius:10px}
+#tfbox .tfpi,#tfbox .tfpk,#tfbox p,#tfbox .tfbody{background:transparent!important}
+#tfbox .tfpk{color:#7a5b12!important;font-weight:700}
+#tfbox .tfpn{color:#6b6b6b!important}
+#tfbox .tfpi.cur{background:#fdf6e3!important;box-shadow:0 0 0 1px rgba(166,124,31,.35) inset;border-radius:10px}
+/* small controls get one line, not two */
+.v65dbl1{position:relative}
+.v65dbl1::before{content:'';position:absolute;inset:0;border:2.5px solid rgba(232,186,75,.75);border-radius:inherit;pointer-events:none;box-sizing:border-box;z-index:1}
+
+/* ===== v66I: the v65Q invert filters are GONE. Reason: from v66H-10 the reader loads the CDN's own
+   dark page set (/dark/) in night and purple, and that set is already black paper with white text and
+   kept tajweed colours. The old invert was there to fake night mode from the light page; kept on top of
+   the dark page it inverted black back to light grey (measured: dark/p293.png median grey 15, shown as a
+   light grey page). Removing it is what makes «صفحة سودا» real, with no filter cost on the GPU. ===== */
+body.pn .mimgp .pgbox,body.pp .mimgp .pgbox{background:#0d1116}
+body.pn .mimgp,body.pp .mimgp{background:#0d1116}
+
+/* ===== v65Q: the text reader's ayah numbers are circles, as on the printed page (item 11) ===== */
+#app .mframe .an{display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  width:1.75em!important;height:1.75em!important;min-width:1.75em;margin:0 .22em!important;padding:0!important;
+  border-radius:50%!important;border:1.3px solid #e6c25a!important;
+  box-shadow:0 0 0 3px rgba(232,186,75,.20),0 0 0 1px rgba(232,186,75,.35) inset;
+  font-size:.60em!important;line-height:1!important;vertical-align:middle!important;font-weight:700}
+#app .mframe .mtext,#mt{line-height:2.05}
+#mt .av{display:inline}
+
+/* ===== v65R: the reader bar fits a 360px phone - the menu button was at x=-6, off the screen (item 3) ===== */
+html.rd #rdbar{gap:0!important;padding-left:4px!important;padding-right:4px!important;flex-wrap:nowrap!important;overflow:visible!important}
+html.rd #rdbar button{min-width:28px!important;padding:0 3px!important;font-size:12px!important;height:38px!important;flex:0 0 auto!important}
+html.rd #rdbar #rp{font-size:11px!important;flex:1 1 auto!important;min-width:0!important;padding:0 2px!important}
+html.rd #rdbar #rh{min-width:0!important;padding:0 3px!important;font-size:11.5px!important;flex:0 0 auto!important}
+html.rd #rdbar #rmenu{min-width:44px!important;flex:0 0 auto!important}
+html.rd #rdbar #rtj{min-width:44px!important;flex:0 0 auto!important}
+html.rd #rdbar #v65AmemBtn{min-width:42px!important;font-size:12px!important}
+
+/* ===== v65S: the old duplicate ☰ menu is gone (item 15) ===== */
+#h57 .menu{display:none!important}
+/* a selected word is visibly selected (item 9 groundwork) */
+#app .mframe .w.sel,#mt .w.sel{background:rgba(232,186,75,.30)!important;border-radius:6px;
+  box-shadow:0 0 0 1px rgba(232,186,75,.60) inset;filter:none!important;opacity:1!important}
+/* the ayah being played is marked, word by word needs timings we do not have yet (item 9) */
+#app .mframe .w.on,#mt .w.on{background:rgba(232,186,75,.20)!important;border-radius:6px;filter:none!important;opacity:1!important}
+
+/* ===== v65T: the home answers A+/A- (item 8) and the reading screen is the page alone (item 17) ===== */
+#h57{--hs:1}
+html.big #h57{--hs:1.12}
+html.big #h57 .grid .card .ct{font-size:15.2px!important;letter-spacing:0}
+html.big #h57 .grid .card .cl,html.big #h57 .grid .card b{font-size:1.12em!important}
+html.big #h57 .dua{font-size:calc(1em * 1.05)}
+html.big #h57 .dttl,html.big #h57 .dsub{font-size:calc(1em * 1.06)}
+/* reading mode: no bottom tab bar, no app chrome - just the page */
+html.rd nav,html.rd .tabbar,html.rd .tabs,html.rd #h58nav{display:none!important}
+html.rd .mimgp,html.rd .mframe.q.mimgp{bottom:0!important}
+
+/* ===== v65U: exact ayah highlight ===== */
+#aylayer.exact .ayband.on{background:transparent!important;box-shadow:none!important}
+#ayhl{position:absolute;inset:0;pointer-events:none;z-index:3}
+#ayhl .r{position:absolute;background:rgba(232,186,75,.20);border:1.5px solid rgba(232,186,75,.72);border-radius:7px;box-sizing:border-box;box-shadow:0 0 0 2px rgba(232,186,75,.10)}
+html.rd body.pn #ayhl .r{background:rgba(120,220,255,.16);border-color:rgba(120,220,255,.65)}
+html.rd body.pp #ayhl .r{background:rgba(232,186,75,.18);border-color:rgba(232,186,75,.7)}
+/* the device-voice bar must sit above the tafsir sheet, not behind it */
+#ttsbar{z-index:10060!important}
+html.rd #ttsbar{bottom:auto!important;top:calc(var(--tbh,0px) + 54px)!important}
+
+/* ===== v65U: the home grid grows to hold every section, and the sheet scrolls to the end ===== */
+#h57 .grid{grid-template-rows:none!important;grid-auto-rows:121px!important;
+  flex:0 0 auto!important;height:auto!important;min-height:0!important;align-content:start!important}
+#h57 .sheet{overflow-y:auto!important;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;min-height:0!important}
+#h57{overflow:hidden}
+@media (max-height:520px){#h57 .grid{grid-template-rows:none!important;grid-auto-rows:140px!important}}
+#h57.fold{--col:1!important}
+#h57 .grid .card .v65sub{color:inherit}
+body.pd #h57 .v65sub{color:#6b5115}
+
+/* ===== v65V: the mushaf entry shows an open mushaf, not a dot ===== */
+#h57 .grid .card{position:relative}
+#h57 .grid .card .v65pgimg{position:absolute;left:50%;top:19%;transform:translateX(-50%);
+  width:74%;height:auto;max-height:56%;object-fit:cover;object-position:50% 0;
+  border-radius:4px;pointer-events:none;
+  box-shadow:0 3px 10px rgba(0,0,0,.45),0 0 0 1px rgba(232,186,75,.45)}
+body.pd #h57 .grid .card .v65pgimg{box-shadow:0 3px 10px rgba(90,70,20,.25),0 0 0 1px rgba(122,92,22,.45)}
+
+/* ===== v65X: the text-reader bar carries page arrows too — keep it one row inside 360px ===== */
+.v65Abar{gap:3px!important;padding:6px 4px!important}
+.v65Abar .b{font-size:10.5px!important;padding:0 5px!important;max-width:none!important}
+.v65Abar .b.sm{flex:0 0 32px!important;min-width:32px!important;max-width:32px!important;padding:0!important}
+.v65Abar .pg{font-size:10px!important;min-width:40px!important;flex:0 0 auto!important}
+.v65Abar #v65Aprev,.v65Abar #v65Anext{font-size:16px!important;font-weight:700}
+.v65Abar{gap:2px!important}
+.v65Abar .b{padding:0 4px!important}
+.v65Abar .b.sm{flex:0 0 30px!important;min-width:30px!important;max-width:30px!important}
+.v65Abar .pg{min-width:34px!important;font-size:9.5px!important}
+
+/* ===== v66A: word tap = word-sized mark; no native selection anywhere in the page ===== */
+#app #mt,#app .mframe{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important}
+#mt .w.pick{background:rgba(232,186,75,.38)!important;border-radius:6px;box-shadow:0 0 0 1px rgba(200,160,50,.55)}
+body.pn #mt .w.pick,body.pp #mt .w.pick{background:rgba(232,186,75,.32)!important;box-shadow:0 0 0 1px rgba(232,186,75,.5)}
+body.pd #mt .w.pick{background:rgba(180,140,30,.28)!important}
+
+/* v66B: image reader: no native selection, no image callout on long-press */
+.mimgp,.mimgp img,#aylayer,#aylayer .ayband{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important}
+.mimgp img{-webkit-user-drag:none}
+
+/* ===== v66C: the continue-reading card is the face of the home: tall, mushaf banner as its own background ===== */
+#h57 .v65hero{height:calc(210px - 148px*var(--col))}
+#h57 .v65hero .v65mush{display:flex!important;flex-direction:row;align-items:center!important;
+  height:auto!important;max-height:none!important;min-height:0!important;flex:1 1 auto!important;
+  padding:0 20px!important;margin:8px 0 0!important;border-radius:18px!important;
+  background:#0e4a34 url(pages/mushaf-banner.webp) center/cover no-repeat!important;
+  border:1.5px solid rgba(232,186,75,.8)!important;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)!important;overflow:hidden!important}
+#h57 .v65hero .v65mush .ct{font:700 22px/1.2 Cairo,system-ui,sans-serif;color:#fff;white-space:normal}
+#h57 .v65hero .v65mush .cs{margin-inline-start:12px;font:700 15px/1.2 Cairo,system-ui,sans-serif;color:#f6d98a;max-width:none}
+#h57 .v65hero .v65mush .cc{font-size:30px;margin-inline-start:auto}
+#h57 .v65hero .v65mush .ring,#h57 .v65hero .v65mush .v65mp{display:none!important}
+#h57 .v65hero .v65mush{flex-wrap:nowrap!important;justify-content:flex-start!important}
+#h57 .v65hero .v65mush .ct{white-space:nowrap!important;text-shadow:0 1px 6px rgba(0,0,0,.55)}
+#h57 .v65hero .v65mush .cs{white-space:nowrap!important;text-shadow:0 1px 6px rgba(0,0,0,.55)}
+#h57 .v65hero .v65mush .ct{position:static!important;inset:auto!important;order:1;transform:none!important}
+#h57 .v65hero .v65mush .cs{order:2}
+#h57 .v65hero .v65mush .cc{order:3}
+/* v66D: the banner card is dark green in every palette, so its text colours do not follow the palette */
+body #h57 .v65hero .v65mush .ct{color:#fff!important}
+body #h57 .v65hero .v65mush .cs,body #h57 .v65hero .v65mush .cc{color:#f6d98a!important}
+body #h57 .v65hero .v65mush{background:#0e4a34 url(pages/mushaf-banner.webp) center/cover no-repeat!important;border-color:rgba(232,186,75,.85)!important}
+
+/* v66E: the two daily cards are green in every palette, so their text is white in every palette (day was dark on green, 2.47:1) */
+body.pd #h57 .dua .dl,body.pd #h57 .dua .dt,body.pd #h57 .dua .dr,
+body.pd #h57 .dua .tick .dt,body.pd #h57 .dua .sep{color:#fff!important;-webkit-text-fill-color:#fff!important}
+body.pd #h57 #dua .dl,body.pd #h57 #dua .dt,body.pd #h57 #dua .dr,body.pd #h57 #dhikr .dl,body.pd #h57 #dhikr .dt,body.pd #h57 #dhikr .dr{color:#fff!important;-webkit-text-fill-color:#fff!important;opacity:1!important}
+body.pn #h57 #dhikr .dr,body.pp #h57 #dhikr .dr{color:#fff!important;opacity:1!important}
+/* v66E: day palette tiles are green (v65O design), so label and icon follow the green palette, not the old cream-tile browns */
+body.pd #h57 .grid .card .ct{color:#fff!important;text-shadow:none}
+body.pd #h57 .grid .card .art,body.pd #h57 .grid .card .art path,body.pd #h57 .grid .card .art circle{stroke:#f6d98a!important}
+body.pd #h57 .grid .card .sil .edge{stroke:#e8ba4b!important}
+body.pd #h57 .grid .card .sil .orn,body.pd #h57 .grid .card .sil .orn2{stroke:#e8ba4b!important}
+body.pd #h57 .grid .card .sil .ornf{fill:#e8ba4b!important}
+body.pn #h57 .grid .card .ct,body.pp #h57 .grid .card .ct{color:#fff!important}
+
+/* ===== v66F-1: the home grid is NOT a scroll container. It kept overflow-y:auto after v65U stopped it
+   from scrolling (flex:0 0 auto, height:auto), and Chrome will not chain a drag from a scroll container
+   that cannot scroll to the sheet behind it. So a drag that started on any tile did nothing, only a drag
+   in the 10px gutter scrolled, and the whole home looked stuck at 4 tiles (Moamen, 11:50 PM). */
+#h57 .grid{overflow:visible!important}
+/* v66F-2: v65S hid every .menu in the home header to remove the old ☰; that also hid the fold arrow added
+   later in v65U. The fold button comes back; the old menu stays gone. */
+#h57 .hd #v65fold{display:grid!important;flex:0 0 auto}
+
+/* ===== v66F-3: a tap on a word opens a small bar, and the tafsir opens as a half sheet ===== */
+#v66pop{position:fixed;z-index:10050;display:none;gap:2px;padding:6px;border-radius:16px;
+  background:#0b3d2a;border:1px solid rgba(232,186,75,.8);box-shadow:0 12px 30px rgba(0,0,0,.55);
+  direction:rtl;font-family:Cairo,system-ui,sans-serif;max-width:calc(100vw - 16px)}
+#v66pop.on{display:flex}
+#v66pop button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  min-width:54px;height:54px;padding:0 5px;border:0;border-radius:12px;background:transparent;
+  color:#f6d98a;font:600 10.5px/1 Cairo,system-ui,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#v66pop button svg{width:21px;height:21px;fill:none;stroke:#f6d98a;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#v66pop button[data-a="play"] svg{fill:#f6d98a;stroke:none}
+#v66pop button:active{background:rgba(232,186,75,.20)}
+#v66pop button.on{background:rgba(232,186,75,.22)}
+body.pd #v66pop{background:#fdf8ee;border-color:#a67c1f}
+body.pd #v66pop button{color:#5b430f}
+body.pd #v66pop button svg{stroke:#7a5c16}
+body.pd #v66pop button[data-a="play"] svg{fill:#7a5c16;stroke:none}
+body.pn #v66pop,body.pp #v66pop{background:#12171c;border-color:rgba(232,186,75,.55)}
+
+/* the tafsir: a bottom half sheet over the page, never a full-screen takeover */
+html.rd #tfbox,html.rtxt #tfbox{position:fixed!important;left:6px!important;right:6px!important;top:auto!important;
+  bottom:calc(env(safe-area-inset-bottom) + 76px)!important;height:42vh!important;max-height:42vh!important;
+  overflow:auto!important;z-index:10040!important;background:#f7f1e3!important;color:#1b1b1b!important;
+  border-radius:18px!important;padding:0 12px 10px!important;box-shadow:0 14px 40px rgba(0,0,0,.55)!important;
+  transition:height .16s ease}
+html.rd #tfbox.v66big,html.rtxt #tfbox.v66big{height:86vh!important;max-height:86vh!important}
+html.rd #tfbox .v66grab,html.rtxt #tfbox .v66grab{position:sticky;top:0;z-index:4;display:flex;align-items:center;
+  justify-content:center;height:24px;margin:0 -12px 2px;background:#f7f1e3;border-radius:18px 18px 0 0;
+  cursor:grab;touch-action:none}
+html.rd #tfbox .v66grab i,html.rtxt #tfbox .v66grab i{display:block;width:46px;height:4px;border-radius:99px;
+  background:#b8902f;opacity:.85}
+html.rd #tfbox .tfstick,html.rtxt #tfbox .tfstick{top:22px}
+
+/* v66F-4: when the hero folds the banner must actually go — v65u's thin-bar rule pinned opacity:1 */
+#h57 .v65hero .v65mush{opacity:calc(1 - 1.7*var(--col))!important;transition:opacity .16s ease}
+/* v66F-5: the old tap-to-shrink hint is replaced by the drag handle */
+html.rd #tfbox #v65hnd,html.rtxt #tfbox #v65hnd{display:none!important}
+
+/* ===== v66H: fixes from the audit (no new features) ===== */
+
+/* 1) while a page image is on its way the previous page stays on screen, with a small spinner over it */
+#v66pgload{position:fixed;inset:0;z-index:9500;display:none;pointer-events:none}
+#v66pgload .v66prev{display:none;position:fixed;object-fit:contain;background:#fdf8ee;border-radius:3px}
+#v66pgload .v66sp{position:fixed;left:50%;top:13%;width:34px;height:34px;margin-left:-17px;border-radius:50%;
+  border:3px solid rgba(232,186,75,.30);border-top-color:#e8ba4b;animation:v66spin .8s linear infinite;display:none}
+@keyframes v66spin{to{transform:rotate(360deg)}}
+#v66pgload .v66err{position:fixed;left:16px;right:16px;top:34%;display:none;flex-direction:column;gap:10px;
+  align-items:center;text-align:center;background:#f7f1e3;color:#1b1b1b;border:1.5px solid #b8902f;
+  border-radius:16px;padding:16px;font-family:Cairo,system-ui,sans-serif;pointer-events:auto;
+  box-shadow:0 14px 40px rgba(0,0,0,.5)}
+#v66pgload .v66err b{font-size:15px;color:#7a1f1f}
+#v66pgload .v66err span{font-size:12.5px;line-height:1.7;color:#5b4a22}
+#v66pgload .v66err button{height:42px;padding:0 18px;border-radius:12px;border:1px solid #b8902f;
+  background:#0b3d2a;color:#f6d98a;font:700 14px Cairo,system-ui,sans-serif}
+
+/* 6) a small offline chip */
+/* v66O: the chip used to sit at the bottom and cover the last tile; it now sits at the top,
+   over the banner, so no tile is ever hidden. */
+#v66offline{position:static!important;left:auto!important;transform:none!important;top:auto!important;bottom:auto!important;margin:0 auto 6px!important;width:max-content!important;max-width:94vw!important;
+  z-index:9600;background:#3a2a08;color:#ffe9a8;border:1px solid #b8902f;border-radius:999px;padding:6px 14px;
+  font:600 11.5px/1 Cairo,system-ui,sans-serif;pointer-events:none;max-width:92vw;text-align:center}
+
+/* 4) landscape: a visible page nav, and the page fitted to the height instead of cropped */
+#v66landnav{position:fixed;left:50%;transform:translateX(-50%);bottom:8px;z-index:9400;display:flex;
+  align-items:center;gap:8px;background:rgba(11,61,42,.94);border:1px solid rgba(232,186,75,.8);
+  border-radius:999px;padding:4px 10px;box-shadow:0 6px 18px rgba(0,0,0,.4)}
+#v66landnav button{width:42px;height:34px;border:0;background:transparent;color:#f6d98a;
+  font:700 22px/1 Cairo,system-ui,sans-serif;border-radius:10px}
+#v66landnav button:active{background:rgba(232,186,75,.2)}
+#v66landnav span{color:#f6d98a;font:700 12px Cairo,system-ui,sans-serif;min-width:28px;text-align:center}
+/* v81: landscape. This block used to pin the page box and the <img> to 100% of the screen, so on a
+   2400x1080 screen the paper was an 800x290 letterbox with a 145-wide page floating in it and the gold
+   frame drawn round the letterbox. The box is now left to fit(), which sizes it from the page's own
+   1080x2160 and the real content height (fit() also turns width-fit off in landscape), and the img keeps
+   its own inline size so nothing is stretched. The gold ring is .pgbox::after, so it hugs the paper. */
+@media (orientation:landscape){
+  html.rd body .mframe.q.mimgp .mtext2.mimg{inset:4px!important;overflow:hidden!important}
+  /* width-fill makes the page taller than the screen, so the scroller must scroll; the box and the image
+     keep the sizes fit() gives them (1080x2160 proportion at the full width) and are not pinned here. */
+  html.rd body .mframe.q.mimgp .mtext2.mimg .pgscroll{width:100%!important;height:100%!important;
+    overflow-y:auto!important;overflow-x:hidden!important;-webkit-overflow-scrolling:touch!important}
+}
+
+/* 5) 360x640: the dua card grows with its text instead of clipping the second line */
+#h57 #dua{height:auto!important;min-height:86px!important;max-height:none!important;overflow:visible!important}
+#h57 #dua .dt{overflow:visible!important;display:block!important;-webkit-line-clamp:unset!important;
+  white-space:normal!important}
+/* the card carries a second copy of the text for the old ticker; it must stay hidden (my display:block
+   above was showing it, and the dua read twice) */
+#h57 #dua .dt[aria-hidden="true"]{display:none!important}
+#h57 #dua .sep{display:none!important}
+
+/* v66H-8: one glint rule for every home tile — same speed, same strength, staggered by index.
+   Only the dash offset moves, so the cost is one small path per tile. */
+#h57 .grid .card .sil .run{display:inline!important;animation:v66glint 7s linear infinite!important;
+  animation-delay:calc(var(--gi,0) * .42s)!important;stroke-dasharray:14 86!important;opacity:.95}
+@keyframes v66glint{from{stroke-dashoffset:0}to{stroke-dashoffset:-100}}
+@media (prefers-reduced-motion: reduce){
+  #h57 .grid .card .sil .run{animation:none!important}
+  #h57 .grid .card .sil .run{stroke-dasharray:none!important;opacity:.35}
+}
+/* v66H: the reference line is read at a glance; 9.5px made «٤٠» look like «٤» */
+#h57 #dua .dr,#h57 #dhikr .dr{font-size:11px!important;letter-spacing:.2px}
+
+/* ===== v66H-10: the page follows the mode. Night and purple read the dark page set; day and green the
+   light one. The switch is instant (the current page is re-pointed, no reload). ===== */
+body.pn #tfbox,body.pp #tfbox{background:#12171c!important;color:#eceae4!important;border-color:#8a6a1c!important}
+body.pn #tfbox .tfhd,body.pp #tfbox .tfhd,
+body.pn #tfbox #tfbody p,body.pp #tfbox #tfbody p,
+body.pn #tfbox .tfpn,body.pp #tfbox .tfpn{color:#eceae4!important}
+body.pn #tfbox select,body.pp #tfbox select,
+body.pn #tfbox .rdx button,body.pp #tfbox .rdx button{background:#1a1f26!important;color:#f6d98a!important;border-color:#8a6a1c!important}
+body.pn #tfbox .v66grab i,body.pp #tfbox .v66grab i{background:#b8902f}
+body.pn #tfbox .v66grab,body.pp #tfbox .v66grab{background:#12171c!important}
+body.pn #tfbox .v65novoice,body.pp #tfbox .v65novoice{background:rgba(232,186,75,.12)!important;color:#e8dcc0!important}
+
+/* v66I: the v66inv / v66inv2 / v66black filter experiments were removed — the native dark set is correct. */
+
+/* ===== v66K (desktop): the home stops stretching to the window width =====
+   Before: at 1920px the grid was 2 columns and every tile was 942px wide, the banner
+   ran 1884px wide, and the bottom bar spanned the whole screen. Now the sheet is capped
+   and centred, the tiles get 3/4 columns with a 380px cap, and the banner keeps a 3.2:1 shape. */
+@media (min-width:900px){
+  #h57 .sheet{max-width:1200px!important;margin:0 auto!important;width:100%!important}
+  /* v66Q: the tile was 335x114 on a 3-col grid (ratio 2.9 vs the 1.46 it is drawn for), so the arch
+     flattened and its base met the row edge. The row now follows the column width at the same 176.5/121
+     the phone uses, so the arch keeps its shape at 3 and 4 columns. */
+  #h57 .grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;
+    margin-left:0!important;margin-right:0!important;gap:12px 14px!important;
+    grid-template-rows:none!important;grid-auto-rows:auto!important;align-items:start!important}
+  #h57 .grid .card{max-width:none!important;width:100%!important;justify-self:stretch!important;
+    height:auto!important;aspect-ratio:176.5/121}
+  #h57 .v65hero{max-width:1200px;margin:0 auto;width:100%;aspect-ratio:4.5/1;
+    height:auto!important;max-height:none!important}
+  #h57 nav.tabs{left:15px!important;right:15px!important;transform:none!important;
+    margin:0 auto!important;width:auto!important;max-width:900px!important;min-width:0!important;
+    overflow:hidden!important}
+  #h57 nav.tabs>*{flex:1 1 0!important;min-width:0!important}
+  /* the dua/adhkar cards are 1184px wide here, so their text must grow with the card */
+  #h57 section.dua .dt,#h57 #dua .dt,#h57 #dhikr .dt{font-size:22px!important;line-height:2!important}
+  #h57 section.dua .dr,#h57 #dua .dr,#h57 #dhikr .dr{font-size:13px!important}
+  #h57 section.dua{min-height:88px;max-width:760px!important;width:100%!important;margin-left:auto!important;margin-right:auto!important}
+  /* keep the last row clear of the fixed bottom bar */
+  #h57 .sheet{padding-bottom:calc(var(--navh,62px) + 26px)!important}
+  #h57 .grid{padding-bottom:8px!important}
+  /* the banner text is 22px on a 1200px banner; ease it down so it does not shout */
+  #h57 .v65hero .v65mush .ct{font-size:17px!important}
+  #h57 .v65hero .v65mush .cs{font-size:12.5px!important}
+}
+@media (min-width:1200px){
+  #h57 .grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+}
+
+
+/* ================= v66R/v66S: adhkar group cards ================= */
+.adcards{display:flex;flex-direction:column;gap:12px}
+#app .adcard{padding:0!important;overflow:hidden!important;position:relative}
+/* media strip: 3:1, the same box a licensed photograph would drop into later (see [data-photo]) */
+.admedia{position:relative;width:100%;aspect-ratio:2/1;overflow:hidden;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,var(--g1,var(--card)),var(--g3,var(--bg)));color:rgba(246,217,138,.9)}
+/* day: the thin gold line measured 3.28-3.78:1 on the cream strip — too weak. Solid ink + a
+   heavier stroke takes it to 6.0-7.2:1 without changing the drawing. */
+body.pd .admedia{background:linear-gradient(135deg,#f3e7c8,#e8d3a0);color:#5f460b}
+body.pd .adart g{stroke-width:2.2}
+body.pn .admedia,body.pp .admedia{background:linear-gradient(135deg,#1a1f26,#0b0e12);color:rgba(246,217,138,.7)}
+.adart{width:100%;height:100%;display:block;padding:2px 0}
+.adi{width:15px;height:15px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+/* a photograph, when one arrives: set data-photo and --photo on the card, nothing else changes */
+.admedia[data-photo]{background-image:var(--photo);background-size:cover;background-position:center}
+.admedia[data-photo] .adart{display:none}
+/* very light motion: one slow sheen; .still stops it dead */
+.admedia:after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(105deg,transparent 38%,rgba(246,217,138,.16) 50%,transparent 62%);
+  background-size:280% 100%;background-position:120% 0;animation:adsheen 9s ease-in-out infinite}
+.adcard.still .admedia:after{animation:none;opacity:0}
+@media (prefers-reduced-motion:reduce){.admedia:after{animation:none;opacity:0}}
+@keyframes adsheen{0%,100%{background-position:120% 0}50%{background-position:-20% 0}}
+/* the title has its own bar under the art, never over it */
+.adinfo{display:flex;flex-direction:column;gap:3px;padding:11px 13px 2px;text-align:right}
+.adinfo b{font-size:19px;line-height:1.35;color:#fff}
+body.pd .adinfo b{color:#3f3208}
+.adinfo span{font-size:12.5px;opacity:.8}
+.adrow{display:flex;gap:8px;padding:10px 11px 12px}
+.adrow .adb{flex:1 1 0;min-width:0;font-size:14px;padding:9px 6px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.adrow .adb.pri{flex:1.25 1 0}
+.adsw{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:13.5px;opacity:.9}
+.adsw input{width:18px;height:18px;accent-color:#c9a43c}
+/* Latin runs: file names, licences, URLs. v58.js skips these, so their digits stay Western. */
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+/* audio file screen */
+.adlist{padding:0!important;overflow:hidden!important}
+.adgh{font-size:13.5px;padding:9px 12px;background:rgba(0,0,0,.16);color:rgba(246,217,138,.95);font-weight:700}
+body.pd .adgh{background:rgba(166,124,31,.10);color:#6b5115}
+body.pn .adgh,body.pp .adgh{background:rgba(255,255,255,.05)}
+.adfr{display:flex;flex-direction:column;gap:8px;padding:10px 12px;border-top:1px solid rgba(255,255,255,.07);font-size:13px;overflow:hidden}
+body.pd .adfr{border-top-color:rgba(166,124,31,.18)}
+.adfl{display:flex;align-items:baseline;justify-content:space-between;gap:10px;min-width:0}
+.adfn{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;letter-spacing:.2px}
+.adfs{flex:0 0 auto;opacity:.75;font-variant-numeric:tabular-nums;font-size:12.5px}
+.adfa{display:flex;gap:8px;justify-content:flex-start}
+.adfb{flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;font:inherit;font-size:12.5px;line-height:1;padding:7px 11px;border-radius:9px;cursor:pointer;
+  border:1px solid rgba(246,217,138,.5);background:rgba(246,217,138,.10);color:#f6d98a;text-decoration:none;white-space:nowrap}
+.adfb:hover{background:rgba(246,217,138,.18)}
+body.pd .adfb{border-color:rgba(166,124,31,.5);background:rgba(166,124,31,.08);color:#6b5115}
+body.pn .adfb,body.pp .adfb{border-color:rgba(246,217,138,.35)}
+
+/* v79: paper tint for the mauve mode. The page is a raster image (white ink on near-black
+   paper), so the paper is replaced by compositing, not by recolouring: a mauve ground under
+   the image with mix-blend-mode:lighten takes the per-channel maximum, so paper (13,15,18)
+   becomes the ground and white ink stays white. isolation keeps the blend inside the page box. */
+html body.pp .mimgp .pgbox{background:#3d2468!important}
+/* v81: the remap must not depend on the page box. Measured during a page turn: the new <img> is in the
+   document about 56 ms before its .pgbox is built, so a selector chained through .pgbox leaves the raw
+   page colour on screen for those frames (the three states Moamen saw). Keyed on .mpgi alone it matches
+   the moment the element exists. */
+html body.pp .mpgi,html body.pp .mimgp .pgbox .mpgi{filter:url(#ppremap)!important}
+
+/* v81 (moved here: v65.css loads after home58.css, so the same !important rules win here)
+   landscape. Portrait stacks a tall hero over a two-column grid; on an 800x360 screen that put the
+   grid's first row at y=323 and the last row at y=554, i.e. the whole grid was off-screen, and the grid
+   kept three 237px columns of 47.6px rows so every arch was squashed (its SVG is preserveAspectRatio
+   "none" and was being stretched to the row). Landscape gives the hero a compact strip, four columns,
+   rows sized by the card's own 166:190 so the arch never distorts, and a scroll that ends above the bar. */
+@media (orientation:landscape){
+  /* specificity note (measured with the browser's own matched-rule list): home58.css sets
+     `#h57 .sheet > .grid` (id + 2 classes) and `#h57 .v65hero{height:auto}` after these files, so a plain
+     `#h57 .grid` rule loses. These selectors are one class higher, which is why they win. */
+  /* 88px left only the banner's frame edge on screen, so the hero read as a cut strip rather than the
+     block that says what the app is built on. 132px shows the banner itself in landscape. */
+  /* the banner is an <img class=pv-mushban> at 1080x473 drawn inside a fixed-height hero, so a fixed strip
+     cropped it to the top of the gold frame. The hero now takes the banner's own height and the banner is
+     capped so the whole word fits the landscape screen. */
+  html body #h57 .v65hero{height:auto!important;min-height:0!important;padding:2px 0 4px!important}
+  html body #h57 .v65mush{height:auto!important;min-height:0!important;display:flex!important;
+    justify-content:center!important;align-items:center!important;padding:0!important}
+  /* 120px keeps the whole word legible and still leaves a row of tiles on screen; the sheet scrolls for
+     the rest. Measured: banner 274x120, hero 176, grid 132 visible. */
+  html body #h57 .v65mush img.pv-mushban{width:auto!important;height:auto!important;max-height:78px!important;
+    max-width:100%!important;object-fit:contain!important}
+  html body #h57 .v65hero>.date{display:none!important}
+  html body #h57 .dua{padding:3px 0!important}
+  html body #h57 .dua .dt{font-size:15px!important;line-height:1.45!important}
+  html body #h57 .sheet{padding-top:0!important}
+  /* six columns: at 800 wide the card lands at ~117x134, so two full rows are on screen and the third
+     scrolls. align-items:start stops the rows stretching to fill the box, which is what squashed the arch. */
+  html body #h57 .sheet>.grid{grid-template-columns:repeat(6,minmax(0,1fr))!important;grid-auto-rows:auto!important;
+    gap:8px 8px!important;padding:2px 8px calc(var(--tbh,62px) + 14px)!important;align-content:start!important;
+    align-items:start!important}
+  html body #h57 .sheet>.grid .card{width:100%!important;height:auto!important;aspect-ratio:166/190!important;
+    align-self:start!important}
+  html body #h57 .sheet>.grid .ct{bottom:7px!important;font-size:11.5px!important}
+  html body #h57 .sheet>.grid .chip{bottom:4px!important}
+}
+
+/* v81: no control may sit under the bottom bar on any page. The bar is fixed and its height comes from
+   --tbh (or 62px when the page has not measured it yet), so every scrolling page keeps that much clear
+   plus the phone's own safe area. The reader is excluded: it manages its own frame. */
+html:not(.rd) main,html:not(.rd) body>.wrap,html:not(.rd) #app{
+  padding-bottom:calc(var(--tbh,62px) + env(safe-area-inset-bottom) + 18px)!important}
+html:not(.rd) body{padding-bottom:calc(var(--tbh,62px) + env(safe-area-inset-bottom) + 18px)!important}
+
+/* v81: the qibla disc was drawn with one hardcoded mauve (#1a0e33) in every theme, so it read as a purple
+   compass on the night screen. It follows the theme now: green in green, black in night, white in day,
+   mauve in mauve. */
+:root{--qb-disc:#0e4a34}
+body.pg{--qb-disc:#0e4a34}
+body.pn{--qb-disc:#0d1116}
+body.pd{--qb-disc:#ffffff}
+body.pp{--qb-disc:#3d2468}
+
+/* v81 (defect 20): every tile was forced to one square box while its art is drawn at 166:190, and the label
+   was a fixed 13.5px sitting 10px from the bottom edge - so «مواقيت الصلاة» and «اتجاه القبلة» ran out of the
+   frame. The tile now keeps its own proportion, the label is sized from that tile's own width (container
+   query, so a wide tile gets a wider label and a narrow one shrinks), stays inside an 8% inset, and is
+   clamped to two lines so it can never leave the frame. The grid also keeps the bottom bar's height clear. */
+html body #h57 .sheet>.grid .card{aspect-ratio:166/190!important;container-type:inline-size!important}
+/* the tile art carries its own drawn label inside the arch, and the DOM label sat exactly over it; moving
+   the label made both visible at once. The label therefore keeps the art's own line, is clamped so a long
+   name cannot run past the frame, and shrinks with its own tile width. */
+html body #h57 .card .ct{left:8%!important;right:8%!important;bottom:6.5%!important;
+  font-size:clamp(9px,10.5cqw,15px)!important;line-height:1.1!important;letter-spacing:0!important;
+  white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;
+  text-shadow:0 1px 2px rgba(0,0,0,.85)!important}
+html body #h57 .sheet>.grid{padding-bottom:calc(var(--tbh,62px) + 16px)!important}
+
+/* v81: the grid grew past the bottom of a fixed, overflow:hidden #h57, so the last rows could never be
+   reached and the bar sat over them. The sheet is a column that may shrink and the grid is the part that
+   scrolls, so every tile is reachable and the bar only ever covers the grid's padding. */
+html body #h57 .sheet{overflow-y:auto!important;-webkit-overflow-scrolling:touch!important;
+  padding-bottom:calc(var(--tbh,62px) + 16px)!important}
+html body #h57 .sheet>.grid{overflow:visible!important;height:auto!important;padding-bottom:0!important}
+
+/* v81 (defect 15): «تشغيل» on the adhkar card was drawn with wider letter spacing than the rest of the UI.
+   Arabic must never be letter-spaced at all - it breaks the joins - so buttons and their labels are
+   normalised here, and the action row is allowed to keep its own type scale. */
+#app button,#app .btn,#app .adrow span,#app .adrow .adb,.adrow .adb,#app .card button{letter-spacing:normal!important}
+
+/* v81: the sura index must be reachable from inside the mushaf without hunting in a collapsed toolbar.
+   A small always-visible control sits at the reading edge; it is not part of the auto-hiding bar. */
+#v81ix{position:fixed;z-index:9400;left:8px;bottom:calc(env(safe-area-inset-bottom) + 64px);
+  width:44px;height:44px;border-radius:14px;border:1.5px solid rgba(232,186,75,.85);
+  background:rgba(14,74,52,.92);color:#f6d98a;font:700 18px/1 Cairo,system-ui,sans-serif;
+  display:flex;align-items:center;justify-content:center;box-shadow:0 3px 10px rgba(0,0,0,.35);
+  -webkit-tap-highlight-color:transparent;cursor:pointer}
+body.pd #v81ix{background:rgba(255,253,243,.96);color:#14532d;border-color:#b8902f}
+body.pp #v81ix{background:rgba(61,36,104,.94);color:#f6d98a}
+html:not(.rd) #v81ix{display:none}
+
+/* v81: khatma — the button sits under the index control inside the reader, and the sheet lists the named
+   khatmas with their own marks. */
+#v81kh{position:fixed;z-index:9400;left:8px;bottom:calc(env(safe-area-inset-bottom) + 116px);
+  width:44px;height:44px;border-radius:14px;border:1.5px solid rgba(232,186,75,.85);
+  background:rgba(14,74,52,.92);color:#f6d98a;font:700 16px/1 Cairo,system-ui,sans-serif;
+  display:flex;align-items:center;justify-content:center;box-shadow:0 3px 10px rgba(0,0,0,.35);cursor:pointer}
+body.pd #v81kh{background:rgba(255,253,243,.96);color:#14532d;border-color:#b8902f}
+body.pp #v81kh{background:rgba(61,36,104,.94);color:#f6d98a}
+html:not(.rd) #v81kh{display:none}
+#v81khs{position:fixed;z-index:9700;left:8px;right:8px;bottom:calc(env(safe-area-inset-bottom) + 10px);
+  max-height:70vh;overflow:auto;background:#0e4a34;color:#f3ecd2;border:1.5px solid rgba(232,186,75,.85);
+  border-radius:16px;padding:10px;box-shadow:0 10px 30px rgba(0,0,0,.5);font-family:Cairo,system-ui,sans-serif}
+body.pd #v81khs{background:#fffdf3;color:#14532d}
+#v81khs .k81h{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+#v81khs .k81h b{font-size:17px}
+#v81khs button{font:inherit;font-size:13px;border-radius:10px;border:1px solid rgba(232,186,75,.7);
+  background:transparent;color:inherit;padding:6px 10px;cursor:pointer}
+#v81khs .k81r{display:flex;flex-wrap:wrap;gap:6px;align-items:center;border:1px solid rgba(232,186,75,.35);
+  border-radius:12px;padding:8px;margin-bottom:8px}
+#v81khs .k81r.on{border-color:#e6c25a;box-shadow:inset 0 0 0 1px rgba(230,194,90,.5)}
+#v81khs .k81n{font-weight:700;flex:1 1 100%}
+#v81khs .k81p{font-size:12px;opacity:.85;flex:1 1 100%}
+#v81khs .k81e{opacity:.8;font-size:13px;padding:6px 2px}
+#v81khs .k81add{display:flex;gap:6px;margin-top:6px}
+#v81khs .k81add input{flex:1;min-width:0;font:inherit;font-size:14px;padding:8px;border-radius:10px;
+  border:1px solid rgba(232,186,75,.6);background:rgba(0,0,0,.15);color:inherit}
+
+/* ===== v86-1: التسميع — الإخفاء ٠٪ والإظهار ١٠٠٪ (Moamen, 22 Dec) ===== */
+/* الكلمة المخفية ما بتتشالش من الصفحة: بتاخد مكانها وشفافيتها صفر، بلا ضبابة. */
+html.mem #app .mframe .w:not(.rv),
+html.mem #app .mframe .w:not(.rv) *{opacity:0!important;filter:none!important;-webkit-filter:none!important;
+  text-shadow:none!important;box-shadow:none!important;visibility:visible!important}
+/* الكلمة المُظهَرة: حبر الورق كامل، بلا ضبابة. */
+html.mem #app .mframe .w.rv,
+html.mem #app .mframe .w.rv *{opacity:1!important;filter:none!important;-webkit-filter:none!important;
+  color:#16281f!important;-webkit-text-fill-color:#16281f!important;text-shadow:none!important}
+/* ورقة صفحة النص كريمي في كل الثيمات، فحبرها غامق في كل الثيمات (كان أبيض في الليلي والموف = 1.10:1).
+   v86-1b: القاعدة على الكلمات بس — أي عنصر على لوح غامق (شريط السورة، رقم الصفحة، الترويسة)
+   بيفضل بلونه الأصلي. قبل التضييق، شريط السورة بقى غامق على غامق. */
+html.rtxt #app .mframe .mtext .w,html.rtxt #app .mframe .mtext .w *,
+html.rtxt #app .mframe .bsm{color:#16281f!important;-webkit-text-fill-color:#16281f!important}
+/* ===== v86-2: خلفية معاينة القلب تتبع الثيم بدل الكريمي الثابت ===== */
+#v66pgload .v66prev{background:var(--bg,#0b3d2a)!important}
+
+/* ===== v86-4: الإطار الذهبي على بطاقة كل مجموعة أذكار، والمحتوى جوّه حدوده =====
+   الزخرفة الركنية في الملف الأصلي (1570x491) بتاخد ~210x210، فالشريحة 210 والباند 26px
+   عشان الزخرفة ترسم جوّه 26px من كل جنب والمحتوى يبدأ بعدها. */
+#app .adcard{display:flex!important;flex-direction:column!important;justify-content:center!important;gap:6px!important;
+  box-sizing:border-box!important;border:0!important;border-style:solid!important;border-width:26px!important;
+  border-radius:0!important;background:transparent!important;box-shadow:none!important;cursor:pointer;
+  padding:2px 4px!important;margin:0!important;overflow:visible!important}
+body.pg #app .adcard{border-image:url(assets/adhkar2/frames/frame-green.png) 210 fill / 26px / 0 stretch!important}
+body.pn #app .adcard{border-image:url(assets/adhkar2/frames/frame-night.png) 210 fill / 26px / 0 stretch!important}
+body.pp #app .adcard{border-image:url(assets/adhkar2/frames/frame-purple.png) 210 fill / 26px / 0 stretch!important}
+body.pd #app .adcard{border-image:url(assets/adhkar2/frames/frame-sky.png) 210 fill / 26px / 0 stretch!important}
+#app .adcard .adinfo{padding:0 2px!important;display:block!important;text-align:right!important}
+#app .adcard .adinfo b{font-size:16px!important;line-height:1.2!important;display:block!important}
+#app .adcard .adinfo span{font-size:11.5px!important;line-height:1.3!important;display:block!important;opacity:.85!important}
+#app .adcard .adrow{padding:0!important;margin:0!important;gap:8px!important;display:flex!important}
+#app .adcard .adb{height:38px!important;min-height:38px!important;margin:0!important;padding:0 6px!important;border-radius:11px!important}
+/* v88: ورقة التفسير لازم تبان جوّه القارئ — v57.css سطر 28 بيخفي #tfbox بـ!important،
+   والقاعدة دي أعلى تخصيصًا وبتشتغل بس لما الكود يحط display: block inline (يعني لما الورقة مفتوحة). */
+html.rd #tfbox.tfopen[style*="display: block"]{display:block!important;position:fixed!important;
+  left:8px!important;right:8px!important;bottom:8px!important;top:auto!important;z-index:95!important;
+  max-height:52vh!important;overflow:auto!important;background:#f3ecd2!important;color:#1b1b1b!important;
+  border:1.5px solid #b8902f!important;border-radius:14px!important;box-shadow:0 -8px 26px rgba(0,0,0,.45)!important;
+  padding:10px 12px!important;text-align:center!important;margin:0!important}
+html.rd #tfbox.tfopen[style*="display: block"] *{text-align:center}
+html.rd #tfbox.tfopen[style*="display: block"] p,
+html.rd #tfbox.tfopen[style*="display: block"] .tfpi,
+html.rd #tfbox.tfopen[style*="display: block"] .tfpi *,
+html.rd #tfbox.tfopen[style*="display: block"] .tfbody,
+html.rd #tfbox.tfopen[style*="display: block"] .tfbody *{color:#1b1b1b!important;-webkit-text-fill-color:#1b1b1b!important}
+/* v88: عنوان الورقة (.tfpk) كان كريمي على بيج = مش بيتقري في الليل، ونص تحذير صوت الجهاز
+   (.v65novoice) كان كريمي برضه وفوق العنوان — الاتنين اتصلحوا جوه الورقة بس. */
+html.rd #tfbox.tfopen[style*="display: block"] .tfpk,
+html.rd #tfbox.tfopen[style*="display: block"] .tfpk *,
+html.rd #tfbox.tfopen[style*="display: block"] .tfhd,
+html.rd #tfbox.tfopen[style*="display: block"] .tfhd *{color:#1b1b1b!important;-webkit-text-fill-color:#1b1b1b!important}
+html.rd #tfbox.tfopen[style*="display: block"] .v65novoice{display:none!important}
+
+/* v88: زراير الطفلة العايمة (الكتاب و☰) كانت بتقعد فوق نص التفسير وبتغطيه —
+   بتختفي وهي بس شغّالة والورقة مفتوحة، وبترجع أول ما الورقة تتقفل. */
+html.tfsheet #v81kh,html.tfsheet #v81ix,
+html:has(#tfbox.tfopen[style*="display: block"]) #v81kh,
+html:has(#tfbox.tfopen[style*="display: block"]) #v81ix{opacity:0!important;pointer-events:none!important}
+
+/* v89: زر «اذهب» على علامة فاضية لازم يبان معطّل فعلاً */
+#app .bmb[disabled]{opacity:.4!important;border-color:rgba(255,255,255,.14)!important;color:rgba(255,255,255,.42)!important;background:none!important;cursor:default!important;box-shadow:none!important}
+#app .v89old{display:inline-block;font-size:11px;padding:1px 6px;border-radius:7px;background:rgba(255,255,255,.10);opacity:.8;margin-inline-start:6px}
+#app .v89it{cursor:pointer}
+
+/* v89b: صفوف العلامات ما تتزنقش لما العلامة تبقى مليانة (٣ أزرار) */
+#app .bmr{display:flex!important;align-items:center!important;gap:8px!important;flex-wrap:nowrap!important}
+#app .bmr .bmt{flex:1 1 0!important;min-width:0!important;text-align:right!important}
+#app .bmr .bmt b{display:block!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;font-size:14px!important}
+#app .bmr .bmt small{display:block!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;font-size:11px!important;opacity:.85!important}
+#app .bmr .bmb{flex:0 0 auto!important;min-width:44px!important;padding:0 6px!important;font-size:12px!important}
+#app .bmr .bmc{flex:0 0 auto!important}
+
+
+
+/* v89d: رجوع كامل لـCairo + توحيد الخط الزخرفي (ArefRuqaa) على Cairo في العناوين وأسماء البلاطات.
+   الحجم والوزن والظل زي ما هم — العائلة بس. */
+html:not(.noaf) #h57 .brand b,
+html:not(.noaf) #h57 .brand .tx b,
+html:not(.noaf) #h57 .ct,
+html:not(.noaf) #h57tas .sec,
+html:not(.noaf) #h57tas .num{font-family:Cairo,system-ui,-apple-system,"Segoe UI",sans-serif!important}
+
+/* v89e: شاشة أذكار اليوم داخل التطبيق (نفس منطق المسودة) — ألوان من الثيم */
+.adkslots{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.adkslot{border:1px solid rgba(232,186,75,.4);border-radius:20px;padding:4px 9px;font-size:11.5px;opacity:.75;color:inherit}
+.adkslot b{display:block;font-size:10px;opacity:.8;font-weight:400}
+.adkslot.on{opacity:1;background:rgba(232,186,75,.16);border-color:#e8ba4b}
+.adklv{display:flex;gap:8px;margin:10px 0}
+.adklv button{flex:1;padding:9px 0;border-radius:10px;border:1px solid rgba(232,186,75,.45);background:transparent;color:inherit;font:600 14px Cairo,system-ui,sans-serif}
+.adklv button.on{background:#e8ba4b;color:#12241c;border-color:#e8ba4b}
+#app .adkitem .adkx{font-size:16px;line-height:1.85;font-family:Cairo,system-ui,sans-serif!important}
+#app .adkitem .adkf{display:flex;justify-content:space-between;font-size:10.5px;opacity:.8;margin-top:8px;border-top:1px dashed rgba(232,186,75,.25);padding-top:6px}
+.adkback{display:block;width:100%;margin:0 0 8px;padding:10px;border-radius:12px;border:1px solid rgba(232,186,75,.45);background:transparent;color:inherit;font:600 14px Cairo,system-ui,sans-serif}
+
+/* v89g: قاعدة دائمة — Cairo في كل البرنامج. مفيش عائلة تانية (Hafs/Amiri/ArefRuqaa/أي display font). */
+html body #h57 .dt,
+html body #h57 .dua .dt,
+html body #h57 .due .dt,
+html body .adkitem .adkx,
+html body #h57 .brand b,
+html body #h57tas .sec,
+html body #h57tas .num,
+html body #h57 .ct,
+html body .stx,html body .story,html body .stxt{font-family:Cairo,system-ui,-apple-system,"Segoe UI",sans-serif!important}
+
+/* v89r: لوحة يوم رمضان */
+.rmdhead{display:flex;align-items:center;justify-content:space-between;margin:4px 0 6px}
+.rmdhead b{font:700 19px Cairo,system-ui,sans-serif;color:#f6d98a}
+.rmdpct{font:700 15px Cairo,system-ui,sans-serif;color:#e8ba4b}
+.rmdbar{height:10px;border-radius:6px;background:rgba(255,255,255,.10);overflow:hidden;margin:0 0 6px}
+.rmdbar i{display:block;height:100%;background:linear-gradient(90deg,#c79a30,#f6d98a);border-radius:6px;transition:width .25s}
+.rmdsub{font:600 12px Cairo,system-ui,sans-serif;opacity:.8;margin-bottom:10px}
+.rmdsec h4{margin:12px 0 6px;font:700 14px Cairo,system-ui,sans-serif;color:#e8ba4b;opacity:.95}
+.rmdrow{display:flex;align-items:center;gap:8px;min-height:46px;padding:9px 10px;margin-bottom:7px;border:1px solid rgba(232,186,75,.35);border-radius:12px;background:rgba(255,255,255,.03)}
+.rmdchk{width:30px!important;height:30px!important;max-height:30px!important;border-radius:9px;border:1.4px solid rgba(232,186,75,.55);background:transparent;color:transparent;font:700 16px Cairo;flex:0 0 auto}
+.rmdchk.on{background:#e8ba4b;color:#12241c;border-color:#e8ba4b}
+.rmdname{flex:1 1 auto;min-width:0;font:600 13.5px Cairo,system-ui,sans-serif;color:inherit}
+.rmdct{display:flex;align-items:center;gap:6px;flex:0 0 auto}
+.rmdct button{width:26px!important;height:26px!important;max-height:26px!important;border-radius:8px;border:1px solid rgba(232,186,75,.45);background:transparent;color:inherit;font:700 15px Cairo}
+.rmdct b{min-width:18px;text-align:center;font:700 13px Cairo,system-ui,sans-serif}
+.rmdgoal{flex:0 0 auto;font:600 11px Cairo,system-ui,sans-serif;opacity:.6}
+
+/* v89r2: قاعدة index.html العامة button{min-height:44px} كانت بتفوّق على مقاسات الأزرار الصغيرة
+   وبتكوّرها حبّة (pill). الحل عند نفس العنصر بمحدّد أقوى + !important، مش override على الصف. */
+html body #app .rmdrow .rmdchk{min-width:30px!important;min-height:30px!important;max-width:30px!important;
+  max-height:30px!important;padding:0!important;line-height:1!important;font-size:16px!important;flex:0 0 30px}
+html body #app .rmdrow .rmdct button{min-width:26px!important;min-height:26px!important;max-width:26px!important;
+  max-height:26px!important;padding:0!important;line-height:1!important;font-size:15px!important;flex:0 0 26px}
+html body #app .rmdrow .rmdct b{min-width:22px}
+
+/* v89y: أزرار الصلوات (صلّيتها / جماعة) + شريط زكاة الفطر + سطر الجماعة */
+html body #app .rmdrow .rmdchip{min-height:32px!important;max-height:32px!important;padding:0 12px!important;
+  border-radius:9px!important;border:1px solid rgba(232,186,75,.45);background:transparent;color:inherit;
+  font:700 12.5px Cairo,system-ui,sans-serif!important;line-height:1!important;flex:0 0 auto;letter-spacing:normal}
+html body #app .rmdrow .rmdchip.on{background:#e8ba4b!important;color:#12241c!important;border-color:#e8ba4b!important}
+html body #app .rmdrow .rmdchip.j.on{background:#c79a30!important}
+html body #app .rmdpray .rmdname{font-weight:700}
+.rmdcong{display:flex;gap:10px;margin:0 0 10px}
+.rmdcong span{flex:1;text-align:center;padding:7px 6px;border-radius:10px;border:1px solid rgba(232,186,75,.3);
+  background:rgba(255,255,255,.03);font:600 11.5px Cairo,system-ui,sans-serif;opacity:.92}
+.rmdcong b{font:700 14px Cairo,system-ui,sans-serif;color:#f6d98a;margin-inline-start:4px}
+.rmdzak{margin:0 0 12px;padding:10px 12px;border-radius:12px;border:1.4px solid rgba(232,186,75,.65);
+  background:rgba(232,186,75,.10);display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline}
+.rmdzak b{font:700 14px Cairo,system-ui,sans-serif;color:#f6d98a}
+.rmdzak span{font:600 12.5px Cairo,system-ui,sans-serif}
+.rmdzak i{flex-basis:100%;font:600 11.5px Cairo,system-ui,sans-serif;opacity:.85;font-style:normal}
+
+/* v89y-b: الثيم النهاري — الذهبي الفاتح على أرضية فاتحة تباينه ضعيف (زي ملاحظة v88).
+   نفس الذهبي الغامق المستخدم في أسماء البلاطات، والمصدر هو القاعدة نفسها مش حالة بعينها. */
+body.pd .rmdhead b,body.pd .rmdsec h4,body.pd .rmdpct,
+body.pd .rmdcong b,body.pd .rmdzak b,body.pd .rmdzak span{color:#8a6a12}
+body.pd .rmdsub,body.pd .rmdname,body.pd .rmdgoal,body.pd .rmdcong span,body.pd .rmdzak i{color:#243a2c}
+body.pd .rmdbar{background:rgba(0,0,0,.10)}
+body.pd .rmdrow{border-color:rgba(138,106,28,.38);background:rgba(255,255,255,.55)}
+body.pd .rmdzak{border-color:rgba(138,106,28,.55);background:rgba(232,186,75,.16)}
+body.pd .rmdchk{border-color:rgba(138,106,28,.55)}
+body.pd .rmdchk.on{background:#c79a30;color:#fff}
+body.pd .rmdchip{border-color:rgba(138,106,28,.45)}
+body.pd .rmdchip.on{background:#c79a30!important;color:#fff!important;border-color:#c79a30!important}
+
+/* v89z: تبديل اليوم/الشهر + شبكة الشهر */
+.rmdtabs{display:flex;gap:8px;margin:0 0 12px}
+html body #app .rmdtabs button{flex:1;min-height:38px!important;max-height:38px!important;padding:0!important;border-radius:10px;
+  border:1px solid rgba(232,186,75,.4);background:transparent;color:inherit;font:700 13px Cairo,system-ui,sans-serif!important}
+html body #app .rmdtabs button.on{background:#e8ba4b!important;color:#12241c!important;border-color:#e8ba4b!important}
+.rmdgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:4px 0 10px}
+.rmdcell{aspect-ratio:1/1;border-radius:10px;border:1px solid rgba(232,186,75,.3);display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:2px;background:rgba(255,255,255,.03)}
+.rmdcell b{font:700 14px Cairo,system-ui,sans-serif}
+.rmdcell i{font:600 9.5px Cairo,system-ui,sans-serif;font-style:normal;opacity:.85}
+.rmdcell.q{background:rgba(232,186,75,.22)}
+.rmdcell.h{background:rgba(232,186,75,.5);color:#1b1206}
+.rmdcell.f{background:linear-gradient(180deg,#f6d98a,#c79a30);color:#12241c;border-color:#f6d98a}
+.rmdcell.today{outline:2px solid #f6d98a;outline-offset:1px}
+.rmdleg{display:flex;gap:10px;flex-wrap:wrap;font:600 11px Cairo,system-ui,sans-serif;opacity:.85}
+.rmdleg span{display:flex;align-items:center;gap:5px}
+.rmdleg span:before{content:'';width:11px;height:11px;border-radius:3px;border:1px solid rgba(232,186,75,.35);display:inline-block}
+.rmdleg .q:before{background:rgba(232,186,75,.22)}
+.rmdleg .h:before{background:rgba(232,186,75,.5)}
+.rmdleg .f:before{background:linear-gradient(180deg,#f6d98a,#c79a30)}
+body.pd .rmdcell{border-color:rgba(138,106,28,.3);background:rgba(255,255,255,.55)}
+body.pd .rmdcell.q{background:rgba(199,154,48,.25)}
+body.pd .rmdcell.h{background:rgba(199,154,48,.55);color:#241a06}
+body.pd .rmdcell.f{background:linear-gradient(180deg,#e0b451,#b8902f);color:#fff}
+body.pd .rmdcell.today{outline-color:#8a6a12}
+body.pd .rmdtabs button{border-color:rgba(138,106,28,.4)}
+body.pd .rmdtabs button.on{background:#c79a30!important;color:#fff!important;border-color:#c79a30!important}
+
+/* v90: خلايا الشهر — تعبئة من تحت + تمييز واضح بين ٥٠–٩٩٪ والكامل، وحالة الزرار النشط */
+html body #app .rmdcell{position:relative;overflow:hidden;background:rgba(255,255,255,.03);border-style:dashed;border-color:rgba(232,186,75,.22)}
+html body #app .rmdcell .rmdfill{position:absolute;left:0;right:0;bottom:0;background:rgba(232,186,75,.30);pointer-events:none}
+html body #app .rmdcell b,html body #app .rmdcell i{position:relative;z-index:1}
+html body #app .rmdcell.z{border-style:dashed;border-color:rgba(232,186,75,.18)}
+html body #app .rmdcell.q{border-style:solid;border-color:rgba(232,186,75,.35)}
+html body #app .rmdcell.q .rmdfill{background:rgba(232,186,75,.30)}
+html body #app .rmdcell.h{border-style:solid;border-color:rgba(232,186,75,.75);color:#f6d98a}
+html body #app .rmdcell.h .rmdfill{background:rgba(232,186,75,.55)}
+html body #app .rmdcell.f{border-style:solid;border-width:2px;border-color:#f6d98a;background:transparent;color:#f6d98a}
+html body #app .rmdcell.f .rmdfill{background:linear-gradient(180deg,rgba(246,217,138,.95),rgba(199,154,48,.95))}
+html body #app .rmdcell.f b,html body #app .rmdcell.f i{color:#12241c}
+html body #app .rmdcell.today{outline:2px solid #fff;outline-offset:1px}
+html body #app .rmdtabs button{opacity:.55;border-color:rgba(232,186,75,.22)!important;font-weight:600!important}
+html body #app .rmdtabs button.on{opacity:1;background:#e8ba4b!important;color:#12241c!important;border-color:#e8ba4b!important;font-weight:800!important;box-shadow:0 2px 10px rgba(232,186,75,.35)}
+body.pd .rmdcell{background:rgba(255,255,255,.5);border-color:rgba(138,106,28,.25)}
+body.pd .rmdcell .rmdfill{background:rgba(199,154,48,.30)}
+body.pd .rmdcell.h{border-color:rgba(138,106,28,.75);color:#5b430f}
+body.pd .rmdcell.h .rmdfill{background:rgba(199,154,48,.55)}
+body.pd .rmdcell.f{border-color:#8a6a12;color:#8a6a12}
+body.pd .rmdcell.f .rmdfill{background:linear-gradient(180deg,#e0b451,#b8902f)}
+body.pd .rmdcell.f b,body.pd .rmdcell.f i{color:#fff}
+body.pd .rmdcell.today{outline-color:#8a6a12}
+body.pd .rmdtabs button.on{background:#c79a30!important;color:#fff!important;border-color:#c79a30!important}
+
+/* v90b: مفتاح الألوان بنفس منطق التعبئة — عشان الفرق بين ٥٠–٩٩٪ والكامل يبان في المفتاح كمان */
+html body #app .rmdleg .q:before{background:linear-gradient(to top,rgba(232,186,75,.30) 50%,transparent 50%);border-color:rgba(232,186,75,.35)}
+html body #app .rmdleg .h:before{background:linear-gradient(to top,rgba(232,186,75,.55) 80%,transparent 80%);border-color:rgba(232,186,75,.75)}
+html body #app .rmdleg .f:before{background:linear-gradient(180deg,#f6d98a,#c79a30);border-color:#f6d98a}
+body.pd .rmdleg .q:before{background:linear-gradient(to top,rgba(199,154,48,.30) 50%,transparent 50%)}
+body.pd .rmdleg .h:before{background:linear-gradient(to top,rgba(199,154,48,.55) 80%,transparent 80%);border-color:rgba(138,106,28,.75)}
+body.pd .rmdleg .f:before{background:linear-gradient(180deg,#e0b451,#b8902f)}
+
+/* v90c: النهاري — أرقام خلايا الشهر كانت وارثة لون فاتح فتباينها ضعيف */
+body.pd .rmdcell,body.pd .rmdcell b{color:#243a2c}
+body.pd .rmdcell.h,body.pd .rmdcell.h b{color:#3a2a06}
+body.pd .rmdcell.f b,body.pd .rmdcell.f i{color:#fff}
+body.pd .rmdleg{color:#243a2c}
+body.pd .rmdtabs button{color:#243a2c}
+body.pd .rmdhead b{color:#8a6a12}
+
+/* v90d: التصحيح الحقيقي للنهاري — في قواعد بتحطّ -webkit-text-fill-color فبتتغلّب على color،
+   فبنحطّ الاتنين مع بعض (زي درس v88). */
+body.pd .rmdcell b{color:#243a2c!important;-webkit-text-fill-color:#243a2c!important}
+body.pd .rmdcell i{color:#243a2c!important;-webkit-text-fill-color:#243a2c!important}
+body.pd .rmdcell.h b,body.pd .rmdcell.h i{color:#3a2a06!important;-webkit-text-fill-color:#3a2a06!important}
+body.pd .rmdcell.f b,body.pd .rmdcell.f i{color:#fff!important;-webkit-text-fill-color:#fff!important}
+body.pd .rmdleg{color:#243a2c!important;-webkit-text-fill-color:#243a2c!important}
+body.pd .rmdtabs button{color:#243a2c!important;-webkit-text-fill-color:#243a2c!important}
+body.pd .rmdtabs button.on{color:#fff!important;-webkit-text-fill-color:#fff!important}
+body.pd .rmdhead b{color:#8a6a12!important;-webkit-text-fill-color:#8a6a12!important}
+
+/* v89b: حالة «برّه رمضان» على اللوحة */
+.rmdpre{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0 0 10px;padding:9px 12px;border-radius:12px;
+  border:1px dashed rgba(232,186,75,.55);background:rgba(232,186,75,.08)}
+.rmdpre .pvchip{font:700 11px Cairo,system-ui,sans-serif;padding:3px 9px;border-radius:999px;background:#e8ba4b;color:#12241c}
+.rmdpre .pvtx{font:700 13px Cairo,system-ui,sans-serif;color:#f6d98a}
+.rmdpre .pvdt{font:600 11.5px Cairo,system-ui,sans-serif;opacity:.85}
+body.pd .rmdpre{border-color:rgba(138,106,28,.55);background:rgba(232,186,75,.16)}
+body.pd .rmdpre .pvchip{background:#c79a30;color:#fff}
+body.pd .rmdpre .pvtx{color:#8a6a12!important;-webkit-text-fill-color:#8a6a12!important}
+body.pd .rmdpre .pvdt{color:#243a2c}

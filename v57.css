@@ -1,0 +1,194 @@
+/* v57: every page is a printed page image, centred by flex. No left/translateX centring anywhere. */
+html.rd body .mframe.q.mimgp{
+  position:fixed!important;inset:0!important;left:0!important;top:0!important;right:0!important;bottom:0!important;
+  width:100%!important;height:100%!important;max-width:none!important;min-height:0!important;
+  transform:none!important;margin:0!important;padding:0!important;border:0!important;border-image:none!important;
+  box-shadow:none!important;background:none!important;background-image:none!important;outline:0!important;
+  display:block!important;overflow:hidden!important;visibility:visible!important;
+}
+html.rd body .mframe.q.mimgp>*:not(.mtext2){display:none!important}
+html.rd body .mframe.q.mimgp .mtext2.mimg{
+  position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+  padding:0!important;margin:0!important;display:block!important;overflow:hidden!important;
+  visibility:visible!important;background:transparent!important;
+}
+/* grid + safe centring: a page smaller than the area is centred, a zoomed page larger than the area
+   stays fully reachable in both axes (flex/margin:auto would clip the start edge when it overflows). */
+html.rd body .mimgp .pgscroll{position:absolute;left:0;right:0;top:0;bottom:var(--barh,64px);overflow:auto;
+  -webkit-overflow-scrolling:touch;display:grid;align-content:safe center;justify-content:safe center;
+  overscroll-behavior:contain;background:transparent}
+html.rd body .mimgp .pgbox{position:relative;margin:0;justify-self:center;align-self:center}
+html.rd body .mimgp .pgbox img{display:block;width:100%;height:100%;object-fit:contain;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+html.rd body .mimgp .ahl{position:absolute;left:3.7%;width:93%;border-radius:4px;background:rgba(255,214,64,.30);
+  box-shadow:0 0 0 2px rgba(190,140,0,.55) inset;pointer-events:none;display:none;transition:top .16s linear,height .16s linear}
+html.rd body .mimgp .ahl.on{display:block}
+body.pn .mimgp .ahl,body.pp .mimgp .ahl,body.pb .mimgp .ahl{background:rgba(255,214,64,.22);box-shadow:0 0 0 2px rgba(255,214,64,.6) inset}
+
+/* hide the typeset-only chrome while reading an image page */
+html.rd .mtools,html.rd .card,html.rd #tfbox,html.rd .opts{display:none!important}
+
+/* playback bar over the reading - colours come from the app's own palette vars
+   (--bg --card --tx --ac --ln --cream), so every palette changes the chrome too. */
+html.rd body .mimgp .pgscroll{background:var(--bg,#0b3d2a)}
+#pbar{position:fixed;left:0;right:0;bottom:0;z-index:9998;direction:rtl;
+  background:var(--card,#115238);border-top:1px solid var(--ln,#c9a43c);
+  font-family:Cairo,system-ui,sans-serif;color:var(--cream,#fff);
+  padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
+#pbar .pl{display:flex;align-items:center;justify-content:center;gap:6px;padding:0 2px 6px;overflow:hidden}
+#pbar .pl b{font:600 14px Cairo,system-ui,sans-serif;color:var(--ac,#e6c25a);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#pbar .pl span{font:400 11px Cairo,system-ui,sans-serif;opacity:.72;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#pbar .br{display:flex;align-items:center;gap:6px}
+#pbar button{flex:1 1 0;min-width:0;overflow:hidden;height:44px;border-radius:12px;border:1px solid var(--ln,#c9a43c);
+  background:transparent;color:var(--cream,#fff);font:600 14px Cairo,system-ui,sans-serif;
+  display:flex;align-items:center;justify-content:center;padding:0 4px;white-space:nowrap}
+#pbar button:active{background:var(--ac,#e6c25a);color:var(--bg,#0b3d2a)}
+#pbar button.sm{flex:0 0 44px}
+#pbar #pbPlay{border-color:var(--ac,#e6c25a);color:var(--ac,#e6c25a)}
+
+/* v57 no-theme-filter: the printed page is shown byte for byte.
+   No palette dims, tints, sepia-treats or inverts it, and palette e must not
+   invert the whole document, which would recolour the page image and the bar. */
+html.inv{filter:none!important;-webkit-filter:none!important}
+body .mpgi,body .mimgp .mpgi,body.pn .mpgi,body.pp .mpgi,body.pb .mpgi{
+  filter:none!important;-webkit-filter:none!important;
+  mix-blend-mode:normal!important;opacity:1!important;
+}
+
+/* palette ground. The page pixels never change - only the ground around them.
+   Dark palettes lift the surround off pure black so a white page is not a glare edge;
+   day mode uses the sky-blue mushaf ground from his own day mode. */
+html.rd body.pn .mimgp .pgscroll,html.rd body.pp .mimgp .pgscroll,html.rd body.pb .mimgp .pgscroll{background:var(--card,#171b21)}
+html.rd body.pd .mimgp .pgscroll{background:#cfe6f6}
+html.rd body .mimgp .pgbox{box-shadow:0 0 0 1px rgba(0,0,0,.12),0 6px 20px rgba(0,0,0,.20)}
+html.rd body.pn .mimgp .pgbox,html.rd body.pp .mimgp .pgbox,html.rd body.pb .mimgp .pgbox{box-shadow:0 0 0 1px rgba(255,255,255,.10),0 10px 28px rgba(0,0,0,.55)}
+
+/* breathing room in the dark palettes: a few pixels of surround so less white sits in the dark
+   field. This is layout only - the page image itself is untouched. */
+html.rd body.pn .mimgp .pgscroll,html.rd body.pp .mimgp .pgscroll,html.rd body.pb .mimgp .pgscroll{padding:10px}
+
+/* day mode: the pale sky-blue ground needs chrome from the same family. Light bar, deep green
+   text, gold edges - his green and gold stay, the blue no longer sits under a dark green slab. */
+body.pd #pbar{--card:#e8f2fa;--ln:#c9a43c;--cream:#123f2e;--ac:#a67c1f;--bg:#ffffff;
+  border-top:1px solid #c9a43c;box-shadow:0 -6px 18px rgba(18,63,46,.10)}
+body.pd #pbar button{border-color:rgba(166,124,31,.55)}
+
+/* offline audio: the download control sits in the label row, small and quiet */
+#pbar .pl #pbDl{flex:0 0 auto;width:30px;height:26px;min-width:30px;padding:0;border-radius:8px;
+  font:600 14px/1 Cairo,system-ui,sans-serif;border:1px solid var(--ln);color:var(--ac);background:transparent}
+
+/* landscape: the bar shrinks to one row so the whole page keeps the height it needs */
+@media (orientation:landscape) and (max-height:520px){
+  #pbar{display:flex;align-items:center;gap:8px;padding:6px 10px}
+  #pbar .pl{flex:1 1 42%;padding:0;justify-content:flex-start;gap:5px}
+  #pbar .pl b{font-size:12px}
+  #pbar .pl span{font-size:10px}
+  #pbar .br{flex:2 1 58%;gap:5px}
+  #pbar button{height:34px;border-radius:9px;font-size:12px}
+  #pbar button.sm{flex:0 0 34px}
+  #pbar .pl #pbDl{width:26px;height:24px;min-width:26px}
+}
+/* landscape: give the page every pixel above the bar */
+@media (orientation:landscape) and (max-height:520px){
+  html.rd body .mimgp .pgscroll{padding:2px 4px!important}
+}
+
+/* v58 hide the legacy ornament frame: nothing sits behind the printed page */
+html.rd body .mtext2.mimg .hbl,
+html.rd body .mframe .hbl,
+html.rd body .mimgp .hbl{display:none!important;visibility:hidden!important}
+
+/* v58 band reads on a white page in every palette: the border is the mark (7.39:1 against the page white) */
+html.rd body .mimgp .ahl{background:rgba(201,164,60,.14)!important;border:2.5px solid #6b5214!important;
+  border-radius:6px!important;box-shadow:0 0 0 1px rgba(255,255,255,.75)!important;pointer-events:none}
+
+/* v58: the printed page fills the screen on open, and no ornament frame paints behind it.
+   The frame is forced to the viewport instead of trusting the app's text-layout size. */
+html.rd body .mframe.q.mimgp,html.rd body .mframe.q.mimgp.fz{
+  position:fixed!important;top:0!important;left:0!important;right:0!important;bottom:var(--barh,64px)!important;
+  width:auto!important;height:auto!important;max-width:none!important;max-height:none!important;
+  margin:0!important;transform:none!important;background-image:none!important;background-color:transparent!important;
+  border:0!important;box-shadow:none!important;border-image:none!important}
+html.rd body .mframe.q.mimgp::before,html.rd body .mframe.q.mimgp::after{content:none!important;display:none!important}
+html.rd body .mtext2.mimg{position:absolute!important;inset:0!important;padding:0!important;display:block!important;
+  transform:none!important;left:0!important;right:0!important;top:0!important;bottom:0!important;margin:0!important;
+  width:auto!important;height:auto!important}
+html.rd body .mimgp .pgscroll{position:absolute!important;left:0!important;right:0!important;top:0!important;bottom:0!important;padding:6px!important}
+
+/* v58 centre the page with margin:auto so it centres when smaller and scrolls to every edge when zoomed */
+html.rd body .mimgp .pgscroll{display:block!important;overflow:auto!important;direction:ltr!important}
+html.rd body .mimgp .pgbox{margin:auto!important;position:relative!important;flex:none!important}
+html.rd body .mimgp .mpgi{display:block!important;max-width:none!important;max-height:none!important;object-fit:fill!important}
+
+/* v58: one filter pattern on the audio screen. Same cell, same text colour, one grid, and the
+   applied filter is visible without counting. The palette is untouched: cells use --ln and --cream,
+   the selected cell uses the app's existing --ac fill with dark text. */
+.f57{display:grid;grid-template-columns:repeat(2,1fr);gap:5px;margin:0 0 2px;direction:rtl}
+.f57 .chips{display:contents}
+.f57 .chips button[data-c=""]{grid-column:1/-1}
+.f57 button,.f57 select,.f57 input{min-width:0;width:100%;height:36px;margin:0!important;padding:0 6px;box-sizing:border-box;
+  border:1px solid var(--ln);border-radius:12px;background-color:transparent;color:var(--cream);
+  font-family:Cairo,Amiri,Tahoma,sans-serif;font-weight:600;font-size:15px;line-height:1}
+.f57 button{display:flex;align-items:center;justify-content:center;text-align:center}
+.f57 select,#fr,#fs{display:block;text-align:start!important;text-align-last:start!important;padding:0 10px 0 26px!important;
+  box-sizing:border-box!important;width:100%!important;height:36px!important;margin:0!important;
+  border:1px solid var(--ln)!important;border-radius:12px!important;color:var(--cream)!important;
+  font:600 14px Cairo,Amiri,Tahoma,sans-serif!important;background-color:transparent!important;
+  background-image:linear-gradient(45deg,transparent 50%,var(--ac) 50%),linear-gradient(135deg,var(--ac) 50%,transparent 50%)!important;
+  background-position:9px 52%,15px 52%!important;background-size:6px 6px,6px 6px!important;background-repeat:no-repeat!important;
+  -webkit-appearance:none!important;appearance:none!important;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+.f57 input{grid-column:1/-1;text-align:center}
+.f57 input::placeholder{color:var(--cream);opacity:.65}
+.f57foot{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:0;flex-wrap:nowrap}
+.f57 #cnt{text-align:start;margin:0;padding:0;font-size:11.5px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.f57 button.on{background:var(--ac);border-color:var(--ac);color:#1a0e33}
+.f57sel{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.rstlink{display:block;width:auto;height:auto;margin:0;padding:0 2px;white-space:nowrap;border:0;background:none;
+  color:var(--cream);opacity:.75;font-family:Cairo,Amiri,Tahoma,sans-serif;font-weight:600;font-size:13px;
+  text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-size:11.5px!important;
+  border:0!important;background:none!important;padding:0!important;height:auto!important;line-height:1.2!important}
+#rfull{white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis;margin:2px 4px 2px!important}
+.card:has(.f57) h3{margin-bottom:4px!important}
+
+/* foot row: the app's global button rule (width:100%, display:flex) was eating the whole row,
+   squeezing the count to 53px and cutting it with an ellipsis. Pin both by id. */
+.f57 .f57foot{display:flex!important;align-items:center;justify-content:space-between;gap:10px;flex-wrap:nowrap;width:auto}
+.f57 .f57foot #cnt{flex:1 1 auto!important;min-width:0!important;font-size:12px!important;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:right}
+.f57 .f57foot #rst{flex:0 0 auto!important;display:inline-flex!important;align-items:center;justify-content:center;width:auto!important;min-width:0!important;min-height:38px!important;height:auto!important;margin:0!important;padding:0 6px!important;border:0!important;background:none!important;color:inherit!important;font-size:12px!important;line-height:1.2;text-decoration:underline;text-underline-offset:3px}
+
+/* v59 A1: the app's own transport, in his palette. One row, no browser chrome: the native player is
+   removed from every audio element in v59.js, so no browser can inject its own time or menu. */
+.tp{display:flex;align-items:center;gap:8px;margin:6px 0 10px;padding:3px 6px;
+  border:1.5px solid var(--ac,#c9a43c);border-radius:14px;background:rgba(0,0,0,.18)}
+.tpb{flex:none;width:44px;height:44px;min-height:0;border:1.5px solid var(--ac,#c9a43c);border-radius:50%;
+  background:transparent;color:var(--ac,#e4b84d);display:inline-flex;align-items:center;justify-content:center;
+  padding:0;margin:0;cursor:pointer}
+.tpb .tpi{display:inline-flex}
+.tpb svg{width:17px;height:17px;fill:currentColor}
+.tpb:focus-visible,.tpr:focus-visible,.tpdl:focus-visible{outline:2px solid var(--ac,#e4b84d);outline-offset:2px}
+.tpr{flex:1 1 auto;min-width:40px;height:30px;margin:0;padding:0;background:transparent;
+  -webkit-appearance:none;appearance:none;cursor:pointer;direction:ltr}
+.tpr:disabled{opacity:.5;cursor:default}
+.tpr::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:rgba(228,184,77,.30)}
+.tpr::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;margin-top:-6px;border:0;
+  border-radius:50%;background:var(--ac,#e4b84d)}
+.tpr::-moz-range-track{height:6px;border-radius:3px;background:rgba(228,184,77,.30)}
+.tpr::-moz-range-thumb{width:18px;height:18px;border:0;border-radius:50%;background:var(--ac,#e4b84d)}
+.tpt{flex:none;display:inline-flex;align-items:baseline;gap:4px;direction:ltr;unicode-bidi:isolate;
+  font:700 12px/1 Cairo,system-ui,sans-serif;color:var(--ac,#e4b84d);letter-spacing:.4px;white-space:nowrap}
+.tpt i{font-style:normal;opacity:.7}
+.tpdl{flex:none;width:34px;height:34px;min-height:0;border:1.5px solid var(--ac,#c9a43c);border-radius:10px;
+  background:transparent;color:var(--ac,#e4b84d);display:inline-flex;align-items:center;justify-content:center;
+  padding:0;margin:0;cursor:pointer}
+.tpdl[hidden]{display:none!important}
+/* the hint line under the player must not be sliced by the fixed bar: with the transport in place its
+   block starts just below the bar's top edge, so the screen ends cleanly above the bar. */
+.tp + #aerr{margin-top:30px}
+
+/* v62c: simple gold frame around every printed mushaf page. Pages 1-2 have only a printed surah band, no
+   page frame, so every page gets one. Painted as an overlay pseudo-element: the page
+   image keeps its exact size and nothing is cropped. --ac follows the palette (day/night/purple). */
+html.rd body:has(.mframe.q.mimgp) .mframe.q.mimgp .mtext2.mimg::after{
+  content:''!important;display:block!important;position:absolute!important;inset:4px!important;
+  border:2px solid var(--ac,#e6c25a)!important;border-radius:10px!important;
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.22)!important;
+  pointer-events:none!important;z-index:9!important;box-sizing:border-box!important}

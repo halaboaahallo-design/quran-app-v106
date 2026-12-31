@@ -1,0 +1,657 @@
+/* h58: home = the approved arch design (draft A/GC), green by default, four palettes,
+   the approved 27-dua ticker, due dhikr, tasbih. Loaded after home57.css. */
+@font-face{font-family:Cairo;src:url("fonts/cairo-arabic-500.woff2") format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Cairo;src:url("fonts/cairo-arabic-700.woff2") format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:ArefRuqaa;src:url("fonts/aref-ruqaa-700.woff2") format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Hafs;src:url("fonts/KFGQPC-Hafs-V30.ttf") format("truetype");font-display:swap}
+#h57 :root{
+  --g1:#2a1548;
+  --g2:#180b2e;
+  --g3:#100620;
+  --card:#412b69;
+  --edge:rgba(232,186,75,.34);
+  --edge-in:rgba(232,186,75,.15);
+  --gold:#e8ba4b;
+  --gold-hi:#f6d98a;
+  --gold-lo:#8a6a1f;
+  --title:#f0c866;
+  --ink:#ffffff;
+  --ink-2:rgba(255,255,255,.74);
+  --beat:7s;               
+}
+body.pn{
+  --g1:#0f0619;
+  --g2:#080312;
+  --g3:#030106;
+  --card:#201340;
+  --edge:rgba(232,186,75,.30);
+  --title:#f2ce72;
+  --ink-2:rgba(255,255,255,.70);
+}
+#h57 *{box-sizing:border-box}
+#h57::before{content:'';position:fixed;inset:-6px;z-index:0;pointer-events:none;
+  background:url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27280%27%20height%3D%27280%27%20viewBox%3D%270%200%20280%20280%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23e8ba4b%27%20stroke-width%3D%271.1%27%3E%3Cpath%20d%3D%27M140%208%20L272%20140%20L140%20272%20L8%20140%20Z%27%20stroke-opacity%3D%27.075%27%2F%3E%3Ccircle%20cx%3D%27140%27%20cy%3D%27140%27%20r%3D%272.6%27%20fill%3D%27%23e8ba4b%27%20fill-opacity%3D%27.09%27%20stroke%3D%27none%27%2F%3E%3Ccircle%20cx%3D%270%27%20cy%3D%270%27%20r%3D%272.2%27%20fill%3D%27%23e8ba4b%27%20fill-opacity%3D%27.07%27%20stroke%3D%27none%27%2F%3E%3Ccircle%20cx%3D%27280%27%20cy%3D%270%27%20r%3D%272.2%27%20fill%3D%27%23e8ba4b%27%20fill-opacity%3D%27.07%27%20stroke%3D%27none%27%2F%3E%3Ccircle%20cx%3D%270%27%20cy%3D%27280%27%20r%3D%272.2%27%20fill%3D%27%23e8ba4b%27%20fill-opacity%3D%27.07%27%20stroke%3D%27none%27%2F%3E%3Ccircle%20cx%3D%27280%27%20cy%3D%27280%27%20r%3D%272.2%27%20fill%3D%27%23e8ba4b%27%20fill-opacity%3D%27.07%27%20stroke%3D%27none%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") 0 0/280px 280px repeat;
+  -webkit-mask-image:radial-gradient(ellipse 58% 44% at 50% 42%, rgba(0,0,0,0) 0%, rgba(0,0,0,0) 54%, #000 92%);
+  mask-image:radial-gradient(ellipse 58% 44% at 50% 42%, rgba(0,0,0,0) 0%, rgba(0,0,0,0) 54%, #000 92%)}
+#h57 .frame{content:'';position:fixed;inset:0;z-index:3;pointer-events:none;
+  border:14px solid transparent;border-radius:2px;
+  border-image:url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2772%27%20height%3D%2772%27%20viewBox%3D%270%200%2072%2072%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23e8ba4b%27%3E%3Crect%20x%3D%271%27%20y%3D%271%27%20width%3D%2770%27%20height%3D%2770%27%20rx%3D%273%27%20stroke-width%3D%272%27%20stroke-opacity%3D%27.80%27%2F%3E%3Crect%20x%3D%271%27%20y%3D%271%27%20width%3D%2770%27%20height%3D%2770%27%20rx%3D%273%27%20stroke-width%3D%27.9%27%20stroke-opacity%3D%27.35%27%20transform%3D%27translate%280%202.6%29%27%2F%3E%3Crect%20x%3D%2722.4%27%20y%3D%2722.4%27%20width%3D%2727.2%27%20height%3D%2727.2%27%20rx%3D%272%27%20stroke-width%3D%271.5%27%20stroke-opacity%3D%27.62%27%2F%3E%3Cg%20stroke-width%3D%271.1%27%20stroke-opacity%3D%27.62%27%3E%3Ccircle%20cx%3D%276%27%20cy%3D%2712%27%20r%3D%272.6%27%2F%3E%3Cpath%20d%3D%27M9%2012%20L12%2012%27%2F%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%276%27%20r%3D%272.6%27%2F%3E%3Cpath%20d%3D%27M12%209%20L12%2012%27%2F%3E%3Ccircle%20cx%3D%2716%27%20cy%3D%2712%27%20r%3D%272.6%27%2F%3E%3Cpath%20d%3D%27M19%2012%20L22%2012%27%2F%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2716%27%20r%3D%272.6%27%2F%3E%3Cpath%20d%3D%27M12%2019%20L12%2022%27%2F%3E%3Ccircle%20cx%3D%2726%27%20cy%3D%2712%27%20r%3D%272.6%27%2F%3E%3Cpath%20d%3D%27M29%2012%20L32%2012%27%2F%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2726%27%20r%3D%272.6%27%2F%3E%3Cpath%20d%3D%27M12%2029%20L12%2032%27%2F%3E%3Ccircle%20cx%3D%2736%27%20cy%3D%2712%27%20r%3D%272.6%27%2F%3E%3Cpath%20d%3D%27M39%2012%20L42%2012%27%2F%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2736%27%20r%3D%272.6%27%2F%3E%3Cpath%20d%3D%27M12%2039%20L12%2042%27%2F%3E%3Ccircle%20cx%3D%2746%27%20cy%3D%2712%27%20r%3D%272.6%27%2F%3E%3Cpath%20d%3D%27M49%2012%20L52%2012%27%2F%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2746%27%20r%3D%272.6%27%2F%3E%3Cpath%20d%3D%27M12%2049%20L12%2052%27%2F%3E%3Ccircle%20cx%3D%2756%27%20cy%3D%2712%27%20r%3D%272.6%27%2F%3E%3Cpath%20d%3D%27M59%2012%20L62%2012%27%2F%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2756%27%20r%3D%272.6%27%2F%3E%3Cpath%20d%3D%27M12%2059%20L12%2062%27%2F%3E%3Ccircle%20cx%3D%2766%27%20cy%3D%2712%27%20r%3D%272.6%27%2F%3E%3Cpath%20d%3D%27M69%2012%20L72%2012%27%2F%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2766%27%20r%3D%272.6%27%2F%3E%3Cpath%20d%3D%27M12%2069%20L12%2072%27%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%27translate%280%200%29%20scale%281%201%29%27%20stroke-width%3D%271.2%27%20stroke-opacity%3D%27.78%27%3E%3Cpath%20d%3D%27M9%209%20C9%204.4%2012.4%201%2017%201%27%2F%3E%3Cpath%20d%3D%27M1%2017%20C1%2012.4%204.4%209%209%209%27%2F%3E%3Cpath%20d%3D%27M9%209%20C15%209%2019%2013%2019%2019%20C13%2019%209%2015%209%209%20Z%27%2F%3E%3Ccircle%20cx%3D%274.5%27%20cy%3D%274.5%27%20r%3D%271.5%27%2F%3E%3Cpath%20d%3D%27M9%202.2%20L9%205.6%20M2.2%209%20L5.6%209%27%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%27translate%2872%200%29%20scale%28-1%201%29%27%20stroke-width%3D%271.2%27%20stroke-opacity%3D%27.78%27%3E%3Cpath%20d%3D%27M9%209%20C9%204.4%2012.4%201%2017%201%27%2F%3E%3Cpath%20d%3D%27M1%2017%20C1%2012.4%204.4%209%209%209%27%2F%3E%3Cpath%20d%3D%27M9%209%20C15%209%2019%2013%2019%2019%20C13%2019%209%2015%209%209%20Z%27%2F%3E%3Ccircle%20cx%3D%274.5%27%20cy%3D%274.5%27%20r%3D%271.5%27%2F%3E%3Cpath%20d%3D%27M9%202.2%20L9%205.6%20M2.2%209%20L5.6%209%27%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%27translate%280%2072%29%20scale%281%20-1%29%27%20stroke-width%3D%271.2%27%20stroke-opacity%3D%27.78%27%3E%3Cpath%20d%3D%27M9%209%20C9%204.4%2012.4%201%2017%201%27%2F%3E%3Cpath%20d%3D%27M1%2017%20C1%2012.4%204.4%209%209%209%27%2F%3E%3Cpath%20d%3D%27M9%209%20C15%209%2019%2013%2019%2019%20C13%2019%209%2015%209%209%20Z%27%2F%3E%3Ccircle%20cx%3D%274.5%27%20cy%3D%274.5%27%20r%3D%271.5%27%2F%3E%3Cpath%20d%3D%27M9%202.2%20L9%205.6%20M2.2%209%20L5.6%209%27%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%27translate%2872%2072%29%20scale%28-1%20-1%29%27%20stroke-width%3D%271.2%27%20stroke-opacity%3D%27.78%27%3E%3Cpath%20d%3D%27M9%209%20C9%204.4%2012.4%201%2017%201%27%2F%3E%3Cpath%20d%3D%27M1%2017%20C1%2012.4%204.4%209%209%209%27%2F%3E%3Cpath%20d%3D%27M9%209%20C15%209%2019%2013%2019%2019%20C13%2019%209%2015%209%209%20Z%27%2F%3E%3Ccircle%20cx%3D%274.5%27%20cy%3D%274.5%27%20r%3D%271.5%27%2F%3E%3Cpath%20d%3D%27M9%202.2%20L9%205.6%20M2.2%209%20L5.6%209%27%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E") 24 round;
+  -webkit-border-image:url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2772%27%20height%3D%2772%27%20viewBox%3D%270%200%2072%2072%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23e8ba4b%27%3E%3Crect%20x%3D%271%27%20y%3D%271%27%20width%3D%2770%27%20height%3D%2770%27%20rx%3D%273%27%20stroke-width%3D%272%27%20stroke-opacity%3D%27.80%27%2F%3E%3Crect%20x%3D%271%27%20y%3D%271%27%20width%3D%2770%27%20height%3D%2770%27%20rx%3D%273%27%20stroke-width%3D%27.9%27%20stroke-opacity%3D%27.35%27%20transform%3D%27translate%280%202.6%29%27%2F%3E%3Crect%20x%3D%2722.4%27%20y%3D%2722.4%27%20width%3D%2727.2%27%20height%3D%2727.2%27%20rx%3D%272%27%20stroke-width%3D%271.5%27%20stroke-opacity%3D%27.62%27%2F%3E%3Cg%20stroke-width%3D%271.1%27%20stroke-opacity%3D%27.62%27%3E%3Ccircle%20cx%3D%276%27%20cy%3D%2712%27%20r%3D%272.6%27%2F%3E%3Cpath%20d%3D%27M9%2012%20L12%2012%27%2F%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%276%27%20r%3D%272.6%27%2F%3E%3Cpath%20d%3D%27M12%209%20L12%2012%27%2F%3E%3Ccircle%20cx%3D%2716%27%20cy%3D%2712%27%20r%3D%272.6%27%2F%3E%3Cpath%20d%3D%27M19%2012%20L22%2012%27%2F%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2716%27%20r%3D%272.6%27%2F%3E%3Cpath%20d%3D%27M12%2019%20L12%2022%27%2F%3E%3Ccircle%20cx%3D%2726%27%20cy%3D%2712%27%20r%3D%272.6%27%2F%3E%3Cpath%20d%3D%27M29%2012%20L32%2012%27%2F%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2726%27%20r%3D%272.6%27%2F%3E%3Cpath%20d%3D%27M12%2029%20L12%2032%27%2F%3E%3Ccircle%20cx%3D%2736%27%20cy%3D%2712%27%20r%3D%272.6%27%2F%3E%3Cpath%20d%3D%27M39%2012%20L42%2012%27%2F%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2736%27%20r%3D%272.6%27%2F%3E%3Cpath%20d%3D%27M12%2039%20L12%2042%27%2F%3E%3Ccircle%20cx%3D%2746%27%20cy%3D%2712%27%20r%3D%272.6%27%2F%3E%3Cpath%20d%3D%27M49%2012%20L52%2012%27%2F%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2746%27%20r%3D%272.6%27%2F%3E%3Cpath%20d%3D%27M12%2049%20L12%2052%27%2F%3E%3Ccircle%20cx%3D%2756%27%20cy%3D%2712%27%20r%3D%272.6%27%2F%3E%3Cpath%20d%3D%27M59%2012%20L62%2012%27%2F%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2756%27%20r%3D%272.6%27%2F%3E%3Cpath%20d%3D%27M12%2059%20L12%2062%27%2F%3E%3Ccircle%20cx%3D%2766%27%20cy%3D%2712%27%20r%3D%272.6%27%2F%3E%3Cpath%20d%3D%27M69%2012%20L72%2012%27%2F%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2766%27%20r%3D%272.6%27%2F%3E%3Cpath%20d%3D%27M12%2069%20L12%2072%27%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%27translate%280%200%29%20scale%281%201%29%27%20stroke-width%3D%271.2%27%20stroke-opacity%3D%27.78%27%3E%3Cpath%20d%3D%27M9%209%20C9%204.4%2012.4%201%2017%201%27%2F%3E%3Cpath%20d%3D%27M1%2017%20C1%2012.4%204.4%209%209%209%27%2F%3E%3Cpath%20d%3D%27M9%209%20C15%209%2019%2013%2019%2019%20C13%2019%209%2015%209%209%20Z%27%2F%3E%3Ccircle%20cx%3D%274.5%27%20cy%3D%274.5%27%20r%3D%271.5%27%2F%3E%3Cpath%20d%3D%27M9%202.2%20L9%205.6%20M2.2%209%20L5.6%209%27%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%27translate%2872%200%29%20scale%28-1%201%29%27%20stroke-width%3D%271.2%27%20stroke-opacity%3D%27.78%27%3E%3Cpath%20d%3D%27M9%209%20C9%204.4%2012.4%201%2017%201%27%2F%3E%3Cpath%20d%3D%27M1%2017%20C1%2012.4%204.4%209%209%209%27%2F%3E%3Cpath%20d%3D%27M9%209%20C15%209%2019%2013%2019%2019%20C13%2019%209%2015%209%209%20Z%27%2F%3E%3Ccircle%20cx%3D%274.5%27%20cy%3D%274.5%27%20r%3D%271.5%27%2F%3E%3Cpath%20d%3D%27M9%202.2%20L9%205.6%20M2.2%209%20L5.6%209%27%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%27translate%280%2072%29%20scale%281%20-1%29%27%20stroke-width%3D%271.2%27%20stroke-opacity%3D%27.78%27%3E%3Cpath%20d%3D%27M9%209%20C9%204.4%2012.4%201%2017%201%27%2F%3E%3Cpath%20d%3D%27M1%2017%20C1%2012.4%204.4%209%209%209%27%2F%3E%3Cpath%20d%3D%27M9%209%20C15%209%2019%2013%2019%2019%20C13%2019%209%2015%209%209%20Z%27%2F%3E%3Ccircle%20cx%3D%274.5%27%20cy%3D%274.5%27%20r%3D%271.5%27%2F%3E%3Cpath%20d%3D%27M9%202.2%20L9%205.6%20M2.2%209%20L5.6%209%27%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%27translate%2872%2072%29%20scale%28-1%20-1%29%27%20stroke-width%3D%271.2%27%20stroke-opacity%3D%27.78%27%3E%3Cpath%20d%3D%27M9%209%20C9%204.4%2012.4%201%2017%201%27%2F%3E%3Cpath%20d%3D%27M1%2017%20C1%2012.4%204.4%209%209%209%27%2F%3E%3Cpath%20d%3D%27M9%209%20C15%209%2019%2013%2019%2019%20C13%2019%209%2015%209%209%20Z%27%2F%3E%3Ccircle%20cx%3D%274.5%27%20cy%3D%274.5%27%20r%3D%271.5%27%2F%3E%3Cpath%20d%3D%27M9%202.2%20L9%205.6%20M2.2%209%20L5.6%209%27%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E") 24 round}
+#h57{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;
+  gap:9px;padding:14px 14px 10px}
+#h57 .hd{display:flex;align-items:center;gap:10px;height:40px;flex:0 0 auto}
+#h57 .brand{display:flex;align-items:baseline;gap:7px;margin-inline-end:auto}
+#h57 .brand b{font:700 23px/1 ArefRuqaa,Cairo,serif;color:var(--gold-hi);text-shadow:0 1px 0 rgba(0,0,0,.55)}
+#h57 .brand small{font:500 11px/1 Cairo;color:var(--ink-2)}
+#h57 .menu{position:relative;overflow:hidden;width:38px;height:38px;display:grid;place-items:center;
+  border-radius:11px;border:1px solid var(--edge);background:rgba(0,0,0,.16);
+  color:var(--gold);cursor:pointer;
+  box-shadow:0 1px 0 rgba(0,0,0,.4),0 4px 10px -6px rgba(0,0,0,.6);
+  transition:transform .13s cubic-bezier(.2,.7,.3,1),box-shadow .13s cubic-bezier(.2,.7,.3,1)}
+#h57 .menu svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round}
+#h57 .date{display:flex;align-items:center;justify-content:space-between;flex:0 0 auto;
+  font:500 10.5px/1 Cairo;color:var(--ink-2);padding:0 3px}
+#h57 .date .loc{display:inline-flex;align-items:center;gap:4px;color:var(--gold)}
+#h57 .date svg{width:11px;height:11px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linejoin:round}
+#h57 .dua{position:relative;flex:0 0 auto;text-align:center;padding:9px 14px 10px;
+  border-radius:13px;border:1px solid var(--edge);
+  background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(0,0,0,.10)),var(--card);
+  box-shadow:0 1px 0 rgba(0,0,0,.45),0 6px 14px -8px rgba(0,0,0,.6)}
+#h57 .dua::before{content:'';position:absolute;inset:4px;border-radius:9px;
+  border:1px solid var(--edge-in);pointer-events:none}
+#h57 .dua::after{content:'';position:absolute;top:-1px;left:50%;width:64px;height:1px;margin-left:-32px;
+  background:linear-gradient(90deg,rgba(232,186,75,0),var(--gold-hi),rgba(232,186,75,0))}
+#h57 .dl{display:block;font:700 13px/1 Cairo;color:var(--title);letter-spacing:.2px}
+#h57 .dl::before,#h57 .dl::after{content:'◇';font-size:8px;color:var(--gold);opacity:.7;vertical-align:2px;margin:0 6px}
+#h57 .dt{margin:6px 0 5px;font-family:Hafs,Cairo,serif;font-size:15.5px;line-height:1.95;
+  color:var(--ink);letter-spacing:0}
+#h57 .dr{display:block;font:500 10px/1 Cairo;color:var(--ink-2);letter-spacing:.2px}
+#h57 .grid{flex:1;min-height:0;padding-bottom:5px;display:grid;grid-template-columns:1fr 1fr;
+  grid-template-rows:repeat(4,minmax(0,1fr));gap:10px}
+#h57 .card{position:relative;display:block;padding:0;border:0;background:none;cursor:pointer;
+  color:var(--ink);font-family:inherit;text-align:start;
+  filter:drop-shadow(0 1px 0 rgba(0,0,0,.45)) drop-shadow(0 6px 10px rgba(0,0,0,.45));
+  transition:transform .13s cubic-bezier(.2,.7,.3,1),filter .13s cubic-bezier(.2,.7,.3,1)}
+#h57 .sil{position:absolute;inset:0;width:100%;height:100%;overflow:visible;display:block}
+#h57 .sil .fill{fill:var(--card)}
+#h57 .sil .shade{fill:url(#cardShade)}
+#h57 .sil .edge{fill:none;stroke:var(--edge);stroke-width:1.4;vector-effect:non-scaling-stroke}
+#h57 .sil .orn{fill:none;stroke:var(--gold);stroke-width:1;vector-effect:non-scaling-stroke;opacity:.30}
+#h57 .sil .orn2{fill:none;stroke:var(--gold);stroke-width:1;vector-effect:non-scaling-stroke;opacity:.16}
+#h57 .sil .ornf{fill:var(--gold);stroke:none;opacity:.34}
+#h57 .sil .run{fill:none;stroke:url(#goldRun);stroke-width:1.6;vector-effect:non-scaling-stroke;
+  stroke-dasharray:15 85;stroke-linecap:round;
+  animation:runGold var(--beat) linear infinite;animation-delay:var(--d,0s)}
+@keyframes runGold{from{stroke-dashoffset:0}to{stroke-dashoffset:-100}}
+#h57 .card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;
+  padding:16px 10px 12px}
+#h57 .card.deep{padding-top:34px}
+#h57 .ct{position:relative;display:block;font:700 14.5px/1.2 Cairo;
+  color:var(--title);text-align:center}
+#h57 .ci{position:relative;display:flex;justify-content:center}
+#h57 .ci svg{width:30px;height:30px;fill:none;stroke:var(--gold-hi);stroke-width:1.6;
+  stroke-linecap:round;stroke-linejoin:round;
+  animation:iconBeat var(--beat) linear infinite;animation-delay:var(--d,0s)}
+@keyframes iconBeat{
+  0%,100%{stroke:var(--gold-hi);opacity:1}
+  45%{stroke:var(--gold-lo);opacity:.72}
+  60%{stroke:var(--gold);opacity:.85}}
+#h57 .chip{position:relative;display:inline-block;margin:0;padding:1px 7px;border-radius:20px;
+  border:1px solid rgba(232,186,75,.45);color:var(--gold);font:500 9.5px/1.5 Cairo}
+#h57 .card.soon{cursor:default}
+#h57 .card.soon .ct{color:rgba(240,200,102,.72)}
+#h57 .card.soon .ci svg{stroke:rgba(232,186,75,.40)}
+#h57 .card:nth-child(1){--d:0s}
+#h57 .card:nth-child(2){--d:-0.35s}
+#h57 .card:nth-child(3){--d:-0.7s}
+#h57 .card:nth-child(4){--d:-1.05s}
+#h57 .card:nth-child(5){--d:-1.4s}
+#h57 .card:nth-child(6){--d:-1.75s}
+#h57 .card:nth-child(7){--d:-2.1s}
+#h57 .card:nth-child(8){--d:-2.45s}
+#h57 .card:active,#h57 .card[data-press],#h57 .menu:active,#h57 .tab:active{
+  transform:translate3d(0,2px,0) scale(.994);
+  filter:drop-shadow(0 0 0 rgba(0,0,0,0)) drop-shadow(0 1px 3px rgba(0,0,0,.5))}
+#h57 .card:active .sil .edge,#h57 .card[data-press] .sil .edge{stroke:rgba(255,240,190,.75)}
+#h57 .tabs{flex:0 0 auto;display:grid;grid-template-columns:repeat(5,1fr);height:54px;
+  border-radius:13px;border:1px solid rgba(232,186,75,.20);
+  background:rgba(0,0,0,.20);overflow:hidden}
+#h57 .tab{position:relative;overflow:hidden;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:2px;border:0;background:none;
+  color:var(--ink-2);font:600 10px/1 Cairo;font-family:inherit;cursor:pointer}
+#h57 .tab svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.7;
+  stroke-linecap:round;stroke-linejoin:round}
+#h57 .tab.on{color:var(--gold-hi)}
+#h57 .rake{position:fixed;top:-10%;bottom:-10%;left:-80%;width:160%;z-index:4;pointer-events:none;
+  background:linear-gradient(104deg,
+     rgba(255,240,190,0) 38%, rgba(255,240,190,.06) 44%,
+     rgba(255,246,214,.16) 50%, rgba(255,240,190,.06) 56%, rgba(255,240,190,0) 62%);
+  animation:dRake 28s linear infinite;will-change:transform}
+
+/* v62u: zero motion on the home, for every user on every load. This block is NOT inside a media query:
+   the v62s copy of it was lost in v62t and only the prefers-reduced-motion copy survived, which does
+   nothing on his device. The gold arch and its ornaments stay exactly as drawn. */
+#h57 .sil .run{display:none!important;stroke-dasharray:0!important;animation:none!important}
+#h57 .ci svg{animation:none!important}
+#h57 .rake{display:none!important}
+#h57 .card,#h57 .menu,#h57 .tab{transition:none!important}
+#h57 .card:active,#h57 .card[data-press],#h57 .menu:active,#h57 .tab:active{transform:none!important}
+#h57 .track{animation:none!important}
+@keyframes dRake{
+  0%{transform:translate3d(0,0,0)}
+  55%{transform:translate3d(105%,0,0)}
+  100%{transform:translate3d(105%,0,0)}}
+body[data-freeze] .rake,body[data-freeze] .sil .run,body[data-freeze] .ci svg{
+  animation-play-state:paused}
+@media (prefers-reduced-motion: reduce){#h57 .rake,#h57 .sil .run,#h57 .ci svg{animation:none !important}
+#h57 .sil .run{stroke-dasharray:0}
+#h57 .ci svg{stroke:var(--gold)}
+#h57 .card,#h57 .menu,#h57 .tab{transition:none !important}}
+/* v62m: three rows fill the screen, so the cards stay big and comfortable; the fourth row (اتجاه القبلة
+   ومواقيت الصلاة) is reached by scrolling. Row height is derived from the visible box, never a fixed 117px. */
+#h57 .grid{overflow-y:auto;overflow-x:hidden;grid-template-columns:repeat(2,166px);justify-content:center;
+  grid-template-rows:none;grid-auto-rows:calc((100% - 20px)/3);gap:10px 12px;padding-bottom:14px;
+  scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+/* the stop bar floats over the grid, so the last row must be able to scroll clear of it */
+body.auon #h57 .grid{padding-bottom:62px}
+#h57 .grid::-webkit-scrollbar{display:none}
+#h57 .card{justify-content:flex-end;gap:0;padding:0}
+#h57 .sil{z-index:0}
+#h57 .sil .fill{fill:var(--card)}
+#h57 .sil .scrim{fill:url(#scrimDay)}
+body.pn .sil .scrim{fill:url(#scrimNight)}
+body.pn .sil .ph{filter:brightness(.8) saturate(.88)}
+#h57 .sil .edge{fill:none;stroke:var(--edge);stroke-width:1.4;vector-effect:non-scaling-stroke}
+#h57 .sil .orn{fill:none;stroke:var(--gold);stroke-width:1;vector-effect:non-scaling-stroke;opacity:.34}
+#h57 .sil .orn2{fill:none;stroke:var(--gold);stroke-width:1;vector-effect:non-scaling-stroke;opacity:.32}
+#h57 .sil .ornf{fill:var(--gold);stroke:none;opacity:.42}
+#h57 .sil .slot.empty{display:none}
+#h57 .sil .art.off{display:none}
+#h57 .art path,#h57 .art circle{fill:none;stroke:var(--gold-hi);stroke-width:1.7;vector-effect:non-scaling-stroke;
+  stroke-linecap:round;stroke-linejoin:round;opacity:.9}
+#h57 .ct{position:absolute;left:0;right:0;bottom:10px;z-index:2;font:700 13.5px/1.15 Cairo;
+  letter-spacing:.1px;text-align:center;color:var(--title);text-shadow:0 1px 3px rgba(0,0,0,.95)}
+#h57 .card.soon .ct{bottom:21px}
+#h57 .chip{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);z-index:2;
+  margin:0;padding:0 6px;height:14px;font:600 9.5px/13px Cairo;border-radius:20px;
+  border:1px solid rgba(232,186,75,.5);background:rgba(8,3,16,.5);color:var(--gold)}
+#h57 .dua{text-align:right;padding:9px 0 9px;overflow:hidden}
+#h57 .dua::after{left:auto;right:16px;margin:0;width:52px}
+#h57 .dua .dl{display:block;padding:0 13px;font-size:12px;line-height:1}
+#h57 .tick{position:relative;overflow:hidden;margin:4px 0 3px;
+  -webkit-mask-image:linear-gradient(to left,#000 0,#000 calc(100% - 22px),rgba(0,0,0,0) 100%);
+  mask-image:linear-gradient(to left,#000 0,#000 calc(100% - 22px),rgba(0,0,0,0) 100%)}
+#h57 .track{display:inline-flex;align-items:center;white-space:nowrap;padding-right:13px;
+  animation:tick var(--tick,14s) linear infinite;will-change:transform}
+@keyframes tick{from{transform:translate3d(0,0,0)}to{transform:translate3d(var(--to,613px),0,0)}}
+#h57 .dua .dt{display:block;font-family:Hafs,Cairo,serif;font-size:22px;line-height:1.8;
+  color:var(--ink);letter-spacing:0;white-space:nowrap}
+#h57 .dua .sep{font-size:11px;color:var(--gold);opacity:.55;margin:0 26px}
+#h57 .dua .dr{display:block;padding:0 13px;font-size:10px;line-height:1}
+#h57 .dua.fits .track{animation:none}
+#h57 .dua.fits .sep,#h57 .dua.fits .dt[aria-hidden]{display:none}
+#h57 .dua.frozen .track{animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce){#h57 .track{animation:none;white-space:normal;display:block;padding-right:13px}
+#h57 .dua .dt{white-space:normal;line-height:1.95;font-size:19px}
+#h57 .dua .sep{display:none}}
+
+
+/* ==========================================================================
+   h58 — فوق تصميم المسودة: الألوان الأربعة، زر اللون، بطاقة الذكر المستحق،
+   الأوراق، وشريط الأقسام خارج الرئيسية.
+   ========================================================================== */
+
+/* ---------- الألوان الأربعة ---------- */
+body.pg{--g1:#107a44;--g2:#0b5f36;--g3:#09502e;--card:#0d6f3c;--gold:#e8ba4b;--gold-hi:#f6d98a;
+  --edge:rgba(232,186,75,.34);--edge-in:rgba(232,186,75,.15);--title:#f6d98a;--ink:#fff;--ink-2:rgba(255,255,255,.90)}
+body.pp{--g1:#4a2a7e;--g2:#341c5e;--g3:#2a1549;--card:#6b4a9e;--gold:#e8ba4b;--gold-hi:#f6d98a;
+  --edge:rgba(232,186,75,.34);--edge-in:rgba(232,186,75,.15);--title:#f0c866;--ink:#fff;--ink-2:rgba(255,255,255,.74)}
+body.pn{--g1:#151a20;--g2:#0b0e12;--g3:#05070a;--card:#1d232b;--gold:#e8ba4b;--gold-hi:#f6d98a;
+  --edge:rgba(232,186,75,.30);--edge-in:rgba(232,186,75,.13);--title:#f2ce72;--ink:#fff;--ink-2:rgba(255,255,255,.70)}
+body.pd{--g1:#dcecf9;--g2:#c9e2f4;--g3:#b7d7ee;--card:#ffffff;--gold:#a67c1f;--gold-hi:#8a6a1c;
+  --edge:rgba(166,124,31,.40);--edge-in:rgba(166,124,31,.20);--title:#8a6a1c;--ink:#16281f;--ink-2:rgba(22,40,31,.72)}
+body.pd #h57 .brand b,body.pd #h57 .ct{text-shadow:0 1px 0 rgba(255,255,255,.7)}
+body.pd #h57 .chip{background:rgba(255,255,255,.7);border-color:rgba(166,124,31,.5)}
+/* v63a: كانت نقطة بحجم صفر وبظلّ أبيض فبتطلع مربّع أبيض بالنهاري — النقطة مخفيّة بكل الثيمات */
+#h57 .dot{display:none!important}
+
+/* ---------- القشرة: #h57 يغطي الشاشة كامل ---------- */
+#h57{position:fixed;inset:0;z-index:9000;height:auto;display:none;overflow:hidden;box-sizing:border-box;
+  padding:calc(env(safe-area-inset-top) + 14px) 15px calc(env(safe-area-inset-bottom) + 10px);
+  gap:9px}
+body.h57on #h57{display:flex}
+body.h57off #h57{display:none!important}
+html.rd #h57{display:none!important}
+#h57 .frame{position:fixed;inset:0;z-index:3;pointer-events:none;border:14px solid transparent;border-radius:2px}
+
+/* ---------- اللوجو: القرآن وفوقه/تحته مؤمن ---------- */
+#h57 .brand{display:flex;flex-direction:column;align-items:center;gap:0;margin-inline-end:auto;line-height:1}
+#h57 .brand b{font-size:25px}
+#h57 .brand small{font-size:10.5px;margin-top:2px;letter-spacing:.5px}
+
+/* ---------- أزرار الهيدر بالثيم النهاري: خلفية فاتحة بدل الرمادي ---------- */
+body.pd #h57 .palp,body.pd #h57 .menu{background:rgba(255,255,255,.94)!important;
+  border-color:#a67c1f!important;color:#8a6a1c!important;box-shadow:0 2px 8px rgba(20,40,60,.14)!important}
+body.pd #h57 .palp i{background:#8a6a1c!important}
+
+/* ---------- زر اللون ---------- */
+#h57 .palp{display:flex;align-items:center;gap:5px;height:38px;padding:0 9px;border-radius:11px;
+  border:1px solid var(--edge);background:rgba(0,0,0,.16);color:var(--gold-hi);
+  font:600 11px/1 Cairo,system-ui,sans-serif;font-family:inherit;cursor:pointer}
+#h57 .palp i{width:8px;height:8px;border-radius:50%;background:currentColor;display:block;opacity:.9}
+
+/* ---------- بطاقة الذكر المستحق ---------- */
+#h57 .due{display:none;position:relative;flex:0 0 auto;text-align:center;padding:8px 14px 9px;
+  border-radius:13px;border:1px solid var(--edge);
+  background:linear-gradient(180deg,rgba(232,186,75,.10),rgba(0,0,0,.10)),var(--card);
+  box-shadow:0 1px 0 rgba(0,0,0,.45),0 6px 14px -8px rgba(0,0,0,.6)}
+#h57 .due.on{display:block}
+#h57 .due .dl{font:700 12px/1 Cairo,system-ui,sans-serif;color:var(--title)}
+#h57 .due .dl::before,#h57 .due .dl::after{content:'◇';font-size:8px;color:var(--gold);opacity:.7;vertical-align:2px;margin:0 6px}
+#h57 .due .dt{margin:5px 0 3px;font-family:Hafs,Cairo,serif;font-size:14.5px;line-height:1.85;color:var(--ink);white-space:normal}
+#h57 .due .dr{display:block;font:500 10px/1.3 Cairo,system-ui,sans-serif;color:var(--ink-2)}
+#h57 .due .x{position:absolute;top:2px;left:4px;border:0;background:none;color:var(--ink-2);font:700 15px/1 Cairo;cursor:pointer;padding:2px 6px}
+
+/* ---------- الأوراق ---------- */
+#h58sh{position:fixed;inset:0;z-index:9006;background:rgba(4,1,10,.62);display:flex;align-items:flex-end}
+#h58sh .bd{width:100%;max-height:86vh;overflow:auto;background:var(--card,#01402b);color:var(--ink,#fff);
+  border-radius:18px 18px 0 0;border:1px solid var(--edge,rgba(232,186,75,.3));border-bottom:0;
+  padding:16px 14px calc(16px + env(safe-area-inset-bottom));box-shadow:0 -2px 30px rgba(0,0,0,.6);
+  font-family:Cairo,system-ui,sans-serif}
+#h58sh h4{margin:0 0 9px;font:700 13.5px/1 Cairo,system-ui,sans-serif;color:var(--title,#f0c866)}
+#h58sh .sw{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:14px}
+#h58sh .sw button{height:42px;border-radius:10px;border:1px solid var(--edge,rgba(232,186,75,.3));background:none;
+  color:var(--ink,#fff);font:600 12px/1 Cairo,system-ui,sans-serif;font-family:inherit;cursor:pointer}
+#h58sh .sw button.on{background:linear-gradient(180deg,var(--gold-hi,#f6d98a),var(--gold,#e8ba4b));color:#1b0d2e;border-color:var(--gold-hi,#f6d98a)}
+#h58sh .rw{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:9px}
+#h58sh .rw button{height:40px;border-radius:10px;border:1px solid var(--edge,rgba(232,186,75,.3));background:none;
+  color:var(--ink,#fff);font:600 13px/1 Cairo,system-ui,sans-serif;font-family:inherit;cursor:pointer}
+#h58sh .cl{width:100%;height:44px;border-radius:12px;border:1px solid rgba(255,240,190,.5);
+  background:linear-gradient(180deg,var(--gold-hi,#f6d98a),var(--gold,#e8ba4b));color:#1b0d2e;
+  font:700 14px/1 Cairo,system-ui,sans-serif;font-family:inherit;cursor:pointer;margin-top:4px}
+#h58sh #pt{margin:0}
+#h58sh #pt h3{display:none}
+#h58sh #pt,#h58sh #pt select,#h58sh #pt .pr{color:var(--ink,#fff)}
+#h58sh #pt .sub,#h58sh #pt .pr span{color:var(--ink-2,rgba(255,255,255,.74))}
+#h58sh #pt select{background:rgba(0,0,0,.3);color:var(--ink,#fff);border:1px solid var(--edge,rgba(232,186,75,.3))}
+
+/* ---------- شريط الأقسام خارج الرئيسية ---------- */
+#h57bar{position:fixed;left:0;right:0;bottom:0;z-index:9001;display:grid;grid-template-columns:repeat(5,1fr);
+  padding:5px 4px calc(5px + env(safe-area-inset-bottom));direction:rtl;
+  background:linear-gradient(#0b0d10ee,#07080aee);border-top:1px solid var(--edge,rgba(232,186,75,.3))}
+body.pd #h57bar{background:linear-gradient(#ffffff,#eef6fc)}
+body.pg #h57bar,body.pp #h57bar,body.pn #h57bar{background:linear-gradient(#0b0d10,#07080a)}
+body.pd #h57bar{border-top-color:rgba(166,124,31,.35)}
+#h57bar button{border:0;background:transparent;color:var(--ink-2,rgba(255,255,255,.74));opacity:.8;display:flex;
+  flex-direction:column;align-items:center;gap:3px;font:600 10.5px Cairo,system-ui,sans-serif;font-family:inherit;padding:3px 0}
+#h57bar button.on{opacity:1;color:var(--gold-hi,#f6d98a)}
+#h57bar svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+body.h57on:not(.h57off) #h57bar{display:none}
+html.rd #h57bar{display:none!important}
+body.pd #h57bar button{color:#16281f}
+
+/* ---------- السبحة (مسبحة ٣٣ حبة واقعية) ---------- */
+#h57tas{position:fixed;inset:0;z-index:9004;display:none;flex-direction:column;direction:rtl;gap:8px;
+  padding:calc(env(safe-area-inset-top) + 12px) 14px calc(env(safe-area-inset-bottom) + 10px);
+  background:
+    radial-gradient(78% 32% at 50% -6%,rgba(232,186,75,.16),rgba(232,186,75,0) 68%),
+    radial-gradient(128% 92% at 50% 44%,rgba(0,0,0,0) 30%,rgba(0,0,0,.46) 100%),
+    linear-gradient(180deg,var(--g1,#002718) 0%,var(--g2,#00170d) 58%,var(--g3,#000f07) 100%);
+  color:var(--ink,#fff);font-family:Cairo,system-ui,sans-serif;box-sizing:border-box;overflow:hidden}
+body.tason #h57tas{display:flex}
+body.pd #h57tas{background:
+  radial-gradient(78% 32% at 50% -6%,rgba(166,124,31,.12),rgba(166,124,31,0) 68%),
+  linear-gradient(180deg,#e4f1fa 0%,#cfe4f4 58%,#bdd7eb 100%);color:#16281f}
+#h57tas::before{content:'';position:fixed;inset:-6px;z-index:0;pointer-events:none;
+  background:url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27280%27%20height%3D%27280%27%20viewBox%3D%270%200%20280%20280%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23e8ba4b%27%20stroke-width%3D%271.1%27%3E%3Cpath%20d%3D%27M140%208%20L272%20140%20L140%20272%20L8%20140%20Z%27%20stroke-opacity%3D%27.075%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") 0 0/280px 280px repeat;opacity:.85}
+body.pd #h57tas::before{opacity:.22}
+#h57tas .frame{position:fixed;inset:0;z-index:3;pointer-events:none;border:12px solid transparent;border-radius:2px;
+  border-image:url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2772%27%20height%3D%2772%27%20viewBox%3D%270%200%2072%2072%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23e8ba4b%27%3E%3Crect%20x%3D%271%27%20y%3D%271%27%20width%3D%2770%27%20height%3D%2770%27%20rx%3D%273%27%20stroke-width%3D%272%27%20stroke-opacity%3D%27.78%27%2F%3E%3Crect%20x%3D%2722.4%27%20y%3D%2722.4%27%20width%3D%2727.2%27%20height%3D%2727.2%27%20rx%3D%272%27%20stroke-width%3D%271.4%27%20stroke-opacity%3D%27.55%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") 24 round}
+
+#h57tas .hd{display:flex;align-items:center;gap:10px;height:40px;flex:0 0 auto;position:relative;z-index:2}
+#h57tas .back,#h57tas .tsnd{width:38px;height:38px;display:grid;place-items:center;border-radius:11px;
+  border:1px solid var(--edge);background:rgba(0,0,0,.18);color:var(--gold);cursor:pointer;padding:0;
+  box-shadow:0 1px 0 rgba(0,0,0,.35),0 4px 10px -6px rgba(0,0,0,.55);transition:transform .12s ease,opacity .15s}
+#h57tas .back:active,#h57tas .tsnd:active{transform:scale(.95)}
+body.pd #h57tas .back,body.pd #h57tas .tsnd{background:rgba(255,255,255,.72);color:#7c5b14;border-color:rgba(166,124,31,.4)}
+#h57tas .back svg,#h57tas .tsnd svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;
+  stroke-linecap:round;stroke-linejoin:round}
+#h57tas .tsnd[aria-pressed="false"]{opacity:.52}
+#h57tas .sec{font:700 20px/1 Cairo,system-ui,sans-serif;color:var(--gold-hi);letter-spacing:.2px;
+  text-shadow:0 1px 0 rgba(0,0,0,.45)}
+body.pd #h57tas .sec{color:#5e440d;text-shadow:none}
+#h57tas .hdsp{flex:1}
+
+/* Dhikr phrase chip */
+#h57tas .dhikr-chip{position:relative;z-index:2;align-self:center;display:inline-flex;align-items:center;gap:6px;
+  height:34px;padding:0 16px;border-radius:999px;border:1px solid rgba(232,186,75,.34);
+  background:rgba(0,0,0,.22);color:var(--gold-hi,#f6d98a);font:700 14px/1 Cairo,system-ui,sans-serif;
+  cursor:pointer;transition:transform .12s ease,background .15s ease;backdrop-filter:blur(4px)}
+#h57tas .dhikr-chip:active{transform:scale(.97);background:rgba(232,186,75,.14)}
+body.pd #h57tas .dhikr-chip{background:rgba(255,255,255,.78);color:#4f390a;border-color:rgba(166,124,31,.42)}
+
+/* Main stage & 33-bead strand */
+#h57tas .stage{position:relative;z-index:2;flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+#h57tas .counter{position:relative;width:min(326px,92vw);height:min(404px,58vh);max-height:100%;
+  border:0;padding:0;background:none;color:var(--ink);font-family:inherit;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;outline:none;touch-action:manipulation;
+  transition:transform .12s cubic-bezier(.2,.7,.3,1)}
+#h57tas .counter:active{transform:scale(.992)}
+#h57tas .tas-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;display:block}
+
+/* Bead material bindings */
+#h57tas[data-mat="amber"] .b-sphere,#h57tas[data-mat="amber"] .imam-body{fill:url(#b-amber-off)}
+#h57tas[data-mat="amber"] .tas-bead.lit .b-sphere{fill:url(#b-amber-on)}
+#h57tas[data-mat="amber"] .tassel-strands{stroke:url(#tasSilkAmber)}
+
+#h57tas[data-mat="emerald"] .b-sphere,#h57tas[data-mat="emerald"] .imam-body{fill:url(#b-emerald-off)}
+#h57tas[data-mat="emerald"] .tas-bead.lit .b-sphere{fill:url(#b-emerald-on)}
+#h57tas[data-mat="emerald"] .tassel-strands{stroke:url(#tasSilkEmerald)}
+
+#h57tas[data-mat="oud"] .b-sphere,#h57tas[data-mat="oud"] .imam-body{fill:url(#b-oud-off)}
+#h57tas[data-mat="oud"] .tas-bead.lit .b-sphere{fill:url(#b-oud-on)}
+#h57tas[data-mat="oud"] .tassel-strands{stroke:url(#tasSilkOud)}
+
+#h57tas[data-mat="pearl"] .b-sphere,#h57tas[data-mat="pearl"] .imam-body{fill:url(#b-pearl-off)}
+#h57tas[data-mat="pearl"] .tas-bead.lit .b-sphere{fill:url(#b-pearl-on)}
+#h57tas[data-mat="pearl"] .tassel-strands{stroke:url(#tasSilkPearl)}
+
+#h57tas .tas-bead{opacity:.68;transition:opacity .2s ease}
+#h57tas .tas-bead .b-rim{stroke:rgba(255,244,200,0);stroke-width:1.1;transition:stroke .2s ease}
+#h57tas .tas-bead .b-spec{fill:#fff;fill-opacity:.42}
+#h57tas .tas-bead .b-rim-dot{fill:#fff6d8;fill-opacity:.18}
+#h57tas .tas-bead.lit{opacity:1}
+#h57tas .tas-bead.lit .b-rim{stroke:rgba(255,244,200,.52)}
+#h57tas .tas-bead.lit .b-spec{fill-opacity:.78}
+#h57tas .tas-bead.lit .b-rim-dot{fill-opacity:.42}
+#h57tas .tas-bead.cur{filter:url(#tasActiveGlow)}
+#h57tas .bead-ring{fill:none;stroke:#fff4c2;stroke-width:1.7;stroke-opacity:.88;pointer-events:none;
+  transition:opacity .18s ease}
+#h57tas .tas-tassel{transform-origin:0px 21px}
+#h57tas .tas-tassel.sway{animation:tasSway .55s cubic-bezier(.25,.7,.35,1)}
+@keyframes tasSway{0%{transform:rotate(0)}28%{transform:rotate(5deg)}62%{transform:rotate(-3.2deg)}100%{transform:rotate(0)}}
+
+/* Center face inside the bead loop */
+#h57tas .face{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:2px;padding-bottom:78px;pointer-events:none;text-align:center}
+#h57tas .num{font:700 84px/1.05 Cairo,system-ui,sans-serif;letter-spacing:-1px;
+  background:linear-gradient(180deg,#fffbe8 0%,#f6d98a 44%,#e8ba4b 72%,#bf8e29 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 2px 6px rgba(0,0,0,.45))}
+body.pd #h57tas .num{background:linear-gradient(180deg,#3d2b06 0%,#7a560f 55%,#a67c1f 100%);
+  -webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 1px 0 rgba(255,255,255,.65))}
+#h57tas .num[data-d="2"]{font-size:76px}
+#h57tas .num[data-d="3"]{font-size:62px;letter-spacing:-2px}
+#h57tas .num[data-d="4"]{font-size:50px;letter-spacing:-2px}
+#h57tas .num.bump{animation:tasBump .17s cubic-bezier(.2,.7,.3,1)}
+@keyframes tasBump{0%{transform:scale(1)}42%{transform:scale(1.08)}100%{transform:scale(1)}}
+#h57tas .of{font:600 13px/1.2 Cairo;color:var(--ink-2);opacity:.88}
+#h57tas .of b{color:var(--gold-hi,#f6d98a);font-weight:700;font-size:14.5px}
+body.pd #h57tas .of{color:#2f4539}
+body.pd #h57tas .of b{color:#6e4f0e}
+#h57tas .lap{margin-top:4px;font:600 11px/1 Cairo;color:var(--gold-hi,#f6d98a);
+  background:rgba(232,186,75,.14);border:1px solid rgba(232,186,75,.28);padding:4px 10px;border-radius:999px}
+body.pd #h57tas .lap{color:#5e440d;background:rgba(255,255,255,.65);border-color:rgba(166,124,31,.35)}
+#h57tas .tap-hint{margin-top:6px;font:600 11.5px/1 Cairo;color:var(--ink-2);opacity:.72;letter-spacing:.2px}
+#h57tas .done-t{margin-top:6px;font:700 12px/1 Cairo;color:#fff6d8;letter-spacing:.3px;
+  opacity:0;transform:translateY(3px);transition:opacity .25s ease,transform .25s ease}
+body.pd #h57tas .done-t{color:#5c4007}
+#h57tas .done-t[data-on="1"]{opacity:1;transform:none}
+#h57tas .counter.done .of{opacity:.55}
+#h57tas .counter.done .num{background:linear-gradient(180deg,#ffffff 0%,#fff6d8 48%,#ffd873 100%);
+  -webkit-background-clip:text;background-clip:text;
+  filter:drop-shadow(0 0 18px rgba(255,232,150,.55))}
+body.pd #h57tas .counter.done .num{background:linear-gradient(180deg,#5b4009 0%,#9e7316 55%,#c5921e 100%);
+  -webkit-background-clip:text;background-clip:text}
+#h57tas .pulse{position:absolute;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;
+  border:1.5px solid rgba(255,240,190,.85);opacity:0;pointer-events:none}
+#h57tas .pulse.go{animation:tasPulse .5s ease-out}
+@keyframes tasPulse{0%{opacity:.85;transform:scale(.5)}100%{opacity:0;transform:scale(8)}}
+
+/* Material swatch row */
+#h57tas .mat-row{position:relative;z-index:2;flex:0 0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+#h57tas .mat-row button{display:flex;align-items:center;justify-content:center;gap:6px;height:34px;
+  border-radius:10px;border:1px solid rgba(232,186,75,.2);background:rgba(0,0,0,.18);
+  color:var(--ink-2);font:600 11.5px/1 Cairo,system-ui,sans-serif;cursor:pointer;
+  transition:border-color .15s,background .15s,transform .1s}
+#h57tas .mat-row button:active{transform:scale(.96)}
+#h57tas .mat-row button.on{border-color:rgba(246,217,138,.78);background:rgba(232,186,75,.16);color:var(--gold-hi,#f6d98a)}
+body.pd #h57tas .mat-row button{background:rgba(255,255,255,.55);color:#2d4236;border-color:rgba(166,124,31,.25)}
+body.pd #h57tas .mat-row button.on{background:rgba(255,255,255,.92);color:#5e440d;border-color:#a67c1f}
+#h57tas .sw{width:13px;height:13px;border-radius:50%;flex:none;box-shadow:inset 1px 1px 2px rgba(255,255,255,.55),0 1px 2px rgba(0,0,0,.4)}
+#h57tas .sw-amber{background:radial-gradient(circle at 35% 30%,#ffe599,#be7b1b 70%,#5c3504)}
+#h57tas .sw-emerald{background:radial-gradient(circle at 35% 30%,#7ff2c2,#117a51 70%,#053825)}
+#h57tas .sw-oud{background:radial-gradient(circle at 35% 30%,#d49b6a,#734120 70%,#2e1708)}
+#h57tas .sw-pearl{background:radial-gradient(circle at 35% 30%,#ffffff,#dfd3bc 70%,#8f8064)}
+
+/* Target presets */
+#h57tas .seg{position:relative;z-index:2;flex:0 0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:4px;
+  border-radius:13px;border:1px solid var(--edge);background:rgba(0,0,0,.22);box-shadow:0 1px 0 rgba(0,0,0,.35)}
+body.pd #h57tas .seg{background:rgba(255,255,255,.58);border-color:rgba(166,124,31,.3)}
+#h57tas .seg button{height:34px;border-radius:9px;border:1px solid transparent;background:none;
+  color:var(--ink-2);font:700 14px/1 Cairo;font-family:inherit;cursor:pointer;
+  transition:background .14s ease,color .14s ease}
+body.pd #h57tas .seg button{color:#2d4236}
+#h57tas .seg button.on{color:#1b0d2e;background:linear-gradient(180deg,#f6d98a,#e8ba4b);
+  border-color:rgba(255,240,190,.55);box-shadow:0 1px 0 rgba(0,0,0,.35),0 0 12px -3px rgba(232,186,75,.6)}
+#h57tas .seg button.on[data-t="custom"]{font-size:13px}
+
+/* Rounds + Reset */
+#h57tas .row{position:relative;z-index:2;flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px}
+#h57tas .rounds{display:inline-flex;align-items:center;gap:6px;font:600 12.5px/1 Cairo;color:var(--ink-2)}
+body.pd #h57tas .rounds{color:#2d4236}
+#h57tas .rounds svg{width:16px;height:16px;fill:none;stroke:var(--gold);stroke-width:1.5;opacity:.9}
+#h57tas .rounds b{color:var(--title,var(--gold-hi));font-weight:700;font-size:14.5px}
+body.pd #h57tas .rounds b{color:#5e440d}
+#h57tas .reset{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:6px;
+  height:38px;padding:0 15px;border-radius:999px;border:1px solid rgba(232,186,75,.34);
+  background:rgba(0,0,0,.20);color:var(--gold-hi,#f6d98a);font:700 12.5px/1 Cairo;font-family:inherit;
+  cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none}
+body.pd #h57tas .reset{background:rgba(255,255,255,.72);color:#5e440d;border-color:rgba(166,124,31,.38)}
+#h57tas .reset .fill{position:absolute;top:0;bottom:0;right:0;width:0;background:rgba(232,186,75,.28);pointer-events:none}
+#h57tas .reset svg{position:relative;width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.7;
+  stroke-linecap:round;stroke-linejoin:round}
+#h57tas .reset span{position:relative}
+#h57tas .reset.done{border-color:rgba(255,240,190,.85);color:#fff6d8}
+
+/* Tabs & Custom sheet */
+#h57tas .tabs{flex:0 0 auto;display:grid;grid-template-columns:repeat(5,1fr);height:54px;border-radius:13px;
+  border:1px solid rgba(232,186,75,.20);background:rgba(0,0,0,.24);overflow:hidden}
+#h57tas .tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:0;
+  background:none;color:var(--ink-2);font:600 10px/1 Cairo;font-family:inherit;cursor:pointer}
+#h57tas .tab svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#h57tas .sheet{position:fixed;inset:0;z-index:9007;display:flex;align-items:flex-end;justify-content:center}
+#h57tas .sheet[hidden]{display:none}
+#h57tas .shscrim{position:absolute;inset:0;background:rgba(4,1,10,.62);backdrop-filter:blur(2px)}
+#h57tas .panel{position:relative;width:100%;max-width:440px;margin:0 10px 12px;padding:18px 16px 16px;border-radius:18px;
+  border:1px solid rgba(232,186,75,.36);background:var(--card);box-shadow:0 -4px 30px rgba(0,0,0,.6)}
+body.pd #h57tas .panel{background:#ffffff;border-color:rgba(166,124,31,.4)}
+#h57tas .sh-t{display:block;text-align:center;font:700 14px/1 Cairo;color:var(--title,var(--gold-hi))}
+body.pd #h57tas .sh-t{color:#5e440d}
+#h57tas .sh-v{margin:14px 0;display:flex;justify-content:center}
+#h57tas .sh-v input{width:150px;height:56px;text-align:center;font:700 32px/1 Cairo;color:var(--gold-hi);
+  background:rgba(0,0,0,.28);border:1px solid rgba(232,186,75,.34);border-radius:13px;outline:none;font-family:inherit}
+body.pd #h57tas .sh-v input{background:#f7f2e4;color:#4f390a;border-color:rgba(166,124,31,.45)}
+#h57tas .sh-v input:focus{border-color:var(--gold-hi);box-shadow:0 0 0 3px rgba(232,186,75,.18)}
+#h57tas .sh-b{display:grid;grid-template-columns:1.4fr 1fr;gap:8px}
+#h57tas .sh-b button{height:44px;border-radius:12px;font:700 14px/1 Cairo;font-family:inherit;cursor:pointer}
+#h57tas .sh-b .ok{border:1px solid rgba(255,240,190,.5);background:linear-gradient(180deg,#f6d98a,#e8ba4b);color:#1b0d2e}
+#h57tas .sh-b .no{border:1px solid rgba(232,186,75,.28);background:rgba(0,0,0,.2);color:var(--ink-2)}
+body.pd #h57tas .sh-b .no{background:#eef3f7;color:#2d4236}
+@media (prefers-reduced-motion: reduce){
+  #h57tas .pulse.go,#h57tas .num.bump,#h57tas .tas-tassel.sway{animation:none!important}
+}
+
+/* cell wrapper (the prayer tile) and the version line */
+#h57 .cell{position:relative;display:block;min-height:0}
+#h57 .cell .card{width:100%;height:100%}
+#h57 .verline{display:none!important}
+#h57 .card .chip{display:none!important}
+
+/* the app's own nav rules (fixed bottom bar, aria-label hidden) must not touch the home's tabs */
+#h57 nav.tabs{position:relative!important;display:grid!important;bottom:auto!important;left:auto!important;
+  right:auto!important;box-shadow:none!important;background:rgba(0,0,0,.24)!important;overflow:hidden!important;
+  height:54px!important;flex:0 0 auto!important;z-index:2!important;border-radius:13px!important;
+  border:1px solid rgba(232,186,75,.20)!important;padding:0!important}
+body.pd #h57 nav.tabs{background:rgba(255,255,255,.6)!important}
+#h57 nav.tabs .tab{flex:1 1 auto!important;padding:0!important;border:0!important;background:none!important;
+  color:var(--ink-2)!important;font:600 10.5px/1 Cairo,system-ui,sans-serif!important;min-width:0!important;
+  display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+#h57 nav.tabs .tab.on{color:var(--gold-hi)!important}
+#h57 nav.tabs .tab svg{width:19px!important;height:19px!important}
+#h57 .date{height:28px}
+/* tasbih tabs must survive the app's nav[aria-label] rule */
+#h57tas nav.tabs{position:relative!important;display:grid!important;bottom:auto!important;left:auto!important;
+  right:auto!important;height:54px!important;flex:0 0 auto!important;box-shadow:none!important;
+  background:rgba(0,0,0,.24)!important;border-radius:13px!important;border:1px solid rgba(232,186,75,.20)!important;
+  overflow:hidden!important;padding:0!important}
+#h57tas nav.tabs .tab{flex:1 1 auto!important;padding:0!important;border:0!important;background:none!important;
+  color:var(--ink-2)!important;font:600 10px/1 Cairo,system-ui,sans-serif!important;min-width:0!important}
+#h57tas nav.tabs .tab svg{width:18px!important;height:18px!important}
+body.tason #h57bar{display:none!important}
+/* the app's day-mode header rule must not paint the home's own header */
+#h57 .hd,#h57 header.hd{background:transparent!important;border:0!important;padding:0!important;margin:0!important}
+#h57 .hd::before,#h57 .hd::after{display:none!important}
+/* v62m: three rows fill the visible box (row height measured in home58.js and set as grid-auto-rows);
+   the fourth row is a scroll away, and no row is ever squashed below 88px. */
+#h57 .grid{grid-template-rows:none!important;min-height:0}
+#h57 .dua{padding-top:7px;padding-bottom:7px}
+#h57 .dua .dt{line-height:1.55}
+
+
+/* the gold frame must read on every ground, not only on the dark ones */
+#h57 .frame{filter:brightness(1.25) contrast(1.05)}
+body.pg #h57 .frame,body.pd #h57 .frame{filter:brightness(1.75) contrast(1.15) saturate(1.1)}
+#h57::after{content:'';position:fixed;inset:5px;z-index:5;pointer-events:none;border-radius:3px;
+  border:1px solid rgba(232,186,75,.55);box-shadow:0 0 0 1px rgba(0,0,0,.10)}
+body.pd #h57::after{border-color:rgba(166,124,31,.55)}
+
+@media (max-height:700px){
+  #h57{padding-top:calc(env(safe-area-inset-top) + 10px);gap:7px}
+  #h57 .hd{height:36px}
+  #h57 .brand b{font-size:21px}
+  #h57 .brand small{font-size:9.5px}
+  #h57 .date{height:24px;font-size:10px;padding:0 8px}
+  #h57 .dua{padding:5px 12px 5px}
+  #h57 .dua .dl{font-size:11px}
+  #h57 .dua .dt{font-size:15px;line-height:1.45;margin:2px 0 1px}
+  #h57 .dua .dr{font-size:9px}
+  #h57 .grid{gap:7px}
+  #h57 .card .ct{font-size:12px;bottom:7px}
+  #h57 nav.tabs{height:48px!important}
+}
+/* the rows that are not built yet: a badge, clearly disabled, not a row that pretends to open */
+.secrow.soon{opacity:.5;cursor:default;pointer-events:auto}
+.secrow.soon .secic{opacity:.55}
+.secrow.soon .secchev{border:1px solid currentColor;border-radius:20px;padding:1px 7px;font-size:10px;line-height:1.5;opacity:.75}
+.secrow:not(.soon):active{transform:translateY(1px)}
+/* the back button that sits at the far edge of the app header on every inner screen */
+#h58back{display:none;align-items:center;justify-content:center;position:fixed;left:10px;
+  top:calc(env(safe-area-inset-top) + 72px);z-index:9003;width:36px;height:36px;
+  border-radius:12px;border:1px solid var(--ac,#e8ba4b);background:rgba(0,0,0,.45);color:var(--ac,#e8ba4b);
+  padding:0;cursor:pointer;font-family:inherit;backdrop-filter:blur(3px);box-shadow:0 3px 10px rgba(0,0,0,.35)}
+#h58back:active{transform:translateY(1px)}
+body.pd #h58back{border-color:#a67c1f;color:#8a6a1c;background:rgba(255,255,255,.94);box-shadow:0 3px 10px rgba(20,40,60,.18)}
+body.pe #h58back{border-color:#a67c1f;color:#8a6a1c;background:rgba(255,255,255,.94)}
+
+/* the back control is shown by state, not by script: only while an inner screen is up */
+#h58back{display:none}
+body.h57off #h58back{display:flex}
+
+/* stop bar for a recitation that is still playing after the reader closed */
+#h58au{position:fixed;left:10px;right:10px;bottom:calc(env(safe-area-inset-bottom) + 74px);z-index:9002;
+  display:none;align-items:center;gap:10px;padding:8px 12px;border-radius:14px;
+  background:rgba(0,0,0,.58);border:1px solid var(--ac,#e8ba4b);color:#f6efdd;
+  font-family:inherit;backdrop-filter:blur(4px);box-shadow:0 4px 14px rgba(0,0,0,.42)}
+#h58au .n{flex:1;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#h58au .s{border:1px solid var(--ac,#e8ba4b);background:var(--ac,#e8ba4b);color:#08231a;
+  border-radius:10px;padding:5px 12px;font:inherit;font-size:13px;cursor:pointer}
+body.pd #h58au{background:rgba(255,255,255,.92);color:#3a2a08;border-color:#a67c1f}
+body.pd #h58au .s{background:#a67c1f;border-color:#a67c1f;color:#fff}
+
+/* the app's own screen container sits behind the fixed home: while the home is up it is emptied (home58.js)
+   and also taken out of layout, so nothing can rebuild dead, unclickable height underneath. */
+body.h57on:not(.h57off) #app{display:none!important}
+
+/* v62q: the gold frame belongs to the page, not to the screen. It used to be painted on the viewport with
+   a 4px inset, so the white page sat inside it with a green band between them and read as a second frame.
+   Now the frame is drawn on the page box itself: zero gap, one border around the paper, same ornament,
+   and the page keeps its exact size and proportions (nothing is cropped or stretched). */
+html.rd body .mimgp .pgscroll{padding:0!important}
+html.rd body:has(.mframe.q.mimgp) .mframe.q.mimgp .mtext2.mimg::after{content:none!important;display:none!important}
+html.rd body .mimgp .pgbox::after{
+  content:''!important;display:block!important;position:absolute!important;inset:0!important;
+  /* v62t: the ornament frame is painted on the page box itself: part of the mushaf page, scrolls with it,
+     never floats over the text. The page keeps its exact size and proportions. */
+  border:9px solid transparent!important;border-radius:6px!important;
+  border-image:url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2772%27%20height%3D%2772%27%20viewBox%3D%270%200%2072%2072%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23e8ba4b%27%3E%3Crect%20x%3D%271%27%20y%3D%271%27%20width%3D%2770%27%20height%3D%2770%27%20rx%3D%273%27%20stroke-width%3D%272%27%20stroke-opacity%3D%27.85%27%2F%3E%3Crect%20x%3D%271%27%20y%3D%271%27%20width%3D%2770%27%20height%3D%2770%27%20rx%3D%273%27%20stroke-width%3D%27.9%27%20stroke-opacity%3D%27.35%27%20transform%3D%27translate%280%202.6%29%27%2F%3E%3Cg%20stroke-width%3D%271.2%27%20stroke-opacity%3D%27.85%27%3E%3Cpath%20d%3D%27M9%209%20C9%204.4%2012.4%201%2017%201%27%2F%3E%3Cpath%20d%3D%27M1%2017%20C1%2012.4%204.4%209%209%209%27%2F%3E%3Cpath%20d%3D%27M9%209%20C15%209%2019%2013%2019%2019%20C13%2019%209%2015%209%209%20Z%27%2F%3E%3Ccircle%20cx%3D%274.5%27%20cy%3D%274.5%27%20r%3D%271.5%27%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%27translate%2872%200%29%20scale%28-1%201%29%27%20stroke-width%3D%271.2%27%20stroke-opacity%3D%27.85%27%3E%3Cpath%20d%3D%27M9%209%20C9%204.4%2012.4%201%2017%201%27%2F%3E%3Cpath%20d%3D%27M1%2017%20C1%2012.4%204.4%209%209%209%27%2F%3E%3Cpath%20d%3D%27M9%209%20C15%209%2019%2013%2019%2019%20C13%2019%209%2015%209%209%20Z%27%2F%3E%3Ccircle%20cx%3D%274.5%27%20cy%3D%274.5%27%20r%3D%271.5%27%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%27translate%280%2072%29%20scale%281%20-1%29%27%20stroke-width%3D%271.2%27%20stroke-opacity%3D%27.85%27%3E%3Cpath%20d%3D%27M9%209%20C9%204.4%2012.4%201%2017%201%27%2F%3E%3Cpath%20d%3D%27M1%2017%20C1%2012.4%204.4%209%209%209%27%2F%3E%3Cpath%20d%3D%27M9%209%20C15%209%2019%2013%2019%2019%20C13%2019%209%2015%209%209%20Z%27%2F%3E%3Ccircle%20cx%3D%274.5%27%20cy%3D%274.5%27%20r%3D%271.5%27%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%27translate%2872%2072%29%20scale%28-1%20-1%29%27%20stroke-width%3D%271.2%27%20stroke-opacity%3D%27.85%27%3E%3Cpath%20d%3D%27M9%209%20C9%204.4%2012.4%201%2017%201%27%2F%3E%3Cpath%20d%3D%27M1%2017%20C1%2012.4%204.4%209%209%209%27%2F%3E%3Cpath%20d%3D%27M9%209%20C15%209%2019%2013%2019%2019%20C13%2019%209%2015%209%209%20Z%27%2F%3E%3Ccircle%20cx%3D%274.5%27%20cy%3D%274.5%27%20r%3D%271.5%27%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E") 18 round!important;
+  -webkit-border-image:url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2772%27%20height%3D%2772%27%20viewBox%3D%270%200%2072%2072%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23e8ba4b%27%3E%3Crect%20x%3D%271%27%20y%3D%271%27%20width%3D%2770%27%20height%3D%2770%27%20rx%3D%273%27%20stroke-width%3D%272%27%20stroke-opacity%3D%27.85%27%2F%3E%3Crect%20x%3D%271%27%20y%3D%271%27%20width%3D%2770%27%20height%3D%2770%27%20rx%3D%273%27%20stroke-width%3D%27.9%27%20stroke-opacity%3D%27.35%27%20transform%3D%27translate%280%202.6%29%27%2F%3E%3Cg%20stroke-width%3D%271.2%27%20stroke-opacity%3D%27.85%27%3E%3Cpath%20d%3D%27M9%209%20C9%204.4%2012.4%201%2017%201%27%2F%3E%3Cpath%20d%3D%27M1%2017%20C1%2012.4%204.4%209%209%209%27%2F%3E%3Cpath%20d%3D%27M9%209%20C15%209%2019%2013%2019%2019%20C13%2019%209%2015%209%209%20Z%27%2F%3E%3Ccircle%20cx%3D%274.5%27%20cy%3D%274.5%27%20r%3D%271.5%27%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%27translate%2872%200%29%20scale%28-1%201%29%27%20stroke-width%3D%271.2%27%20stroke-opacity%3D%27.85%27%3E%3Cpath%20d%3D%27M9%209%20C9%204.4%2012.4%201%2017%201%27%2F%3E%3Cpath%20d%3D%27M1%2017%20C1%2012.4%204.4%209%209%209%27%2F%3E%3Cpath%20d%3D%27M9%209%20C15%209%2019%2013%2019%2019%20C13%2019%209%2015%209%209%20Z%27%2F%3E%3Ccircle%20cx%3D%274.5%27%20cy%3D%274.5%27%20r%3D%271.5%27%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%27translate%280%2072%29%20scale%281%20-1%29%27%20stroke-width%3D%271.2%27%20stroke-opacity%3D%27.85%27%3E%3Cpath%20d%3D%27M9%209%20C9%204.4%2012.4%201%2017%201%27%2F%3E%3Cpath%20d%3D%27M1%2017%20C1%2012.4%204.4%209%209%209%27%2F%3E%3Cpath%20d%3D%27M9%209%20C15%209%2019%2013%2019%2019%20C13%2019%209%2015%209%209%20Z%27%2F%3E%3Ccircle%20cx%3D%274.5%27%20cy%3D%274.5%27%20r%3D%271.5%27%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%27translate%2872%2072%29%20scale%28-1%20-1%29%27%20stroke-width%3D%271.2%27%20stroke-opacity%3D%27.85%27%3E%3Cpath%20d%3D%27M9%209%20C9%204.4%2012.4%201%2017%201%27%2F%3E%3Cpath%20d%3D%27M1%2017%20C1%2012.4%204.4%209%209%209%27%2F%3E%3Cpath%20d%3D%27M9%209%20C15%209%2019%2013%2019%2019%20C13%2019%209%2015%209%209%20Z%27%2F%3E%3Ccircle%20cx%3D%274.5%27%20cy%3D%274.5%27%20r%3D%271.5%27%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E") 18 round!important;
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.16)!important;
+  /* v78: the frame is the four corner ornaments and the gold edge. The shorthand above left the slice
+     filling the middle, and the middle slice of the 72x72 tile is stretched over the whole page, which
+     printed a gold dot grid on the paper. No fill: the border art stays, the paper stays clean. */
+  border-image-slice:18!important;-webkit-border-image-slice:18!important;
+  pointer-events:none!important;z-index:9!important;box-sizing:border-box!important}
+
+/* v62q: the tile must fill its row, or the arch is drawn shorter than the space it sits in and the
+   rounded base reads as a cut edge. Row height is derived from the tile's own proportions in sizeGrid. */
+#h57 .grid .card{height:100%!important;align-self:stretch!important}
+
+
+/* v62t: the ornament frame is not painted on any screen whose content scrolls. He likes it, but a fixed
+   border sitting over moving rows reads as a mistake, and it cut headings at both ends of the scroll.
+   The frame now belongs to the mushaf page itself (see v57.css). */
+/* v62s: content inside the ornament frame must clear its band, and the last paragraph must not run under
+   the bottom bar. Applied to the screens that render into #app (the tasbih has its own layout). */
+body.h57off:not(.tason) #app{padding-top:calc(env(safe-area-inset-top) + 24px)!important;padding-bottom:calc(var(--navB,96px) + 10px)!important}
+body.h57off:not(.tason) #app .card:last-child{margin-bottom:18px!important}
+
+/* v62t: the home keeps its design, but its frame belongs to the content: if the home ever scrolls, the
+   frame goes with it instead of sitting over the rows. */
+#h57 .frame{position:absolute!important}
+
+/* v62t: the dua bar is at rest. The verse is shown in full, wrapped on as many lines as it needs; no
+   marquee, no second copy, no transform. A Quran verse clipped mid-word is a display error. */
+#h57 .dua{overflow:visible!important}
+#h57 .tick{overflow:visible!important;margin:6px 0 5px!important;
+  -webkit-mask-image:none!important;mask-image:none!important}
+#h57 .track{display:block!important;white-space:normal!important;padding:0 13px!important;
+  animation:none!important;transform:none!important;will-change:auto!important}
+#h57 .dua .dt{white-space:normal!important;display:block!important;
+  font-size:20px!important;line-height:1.85!important;text-align:center!important}
+#h57 .dua .dt[aria-hidden],#h57 .dua .sep{display:none!important}
+
+/* v63a: شريط التنقل السفلي بالرئيسية معتم بكل الثيمات (كان شفاف، فبيبان اللي وراه) */
+body.pg #h57 nav.tabs,body.pg #h57 .tabs{background:#0b3d2a!important}
+body.pn #h57 nav.tabs,body.pn #h57 .tabs{background:#101418!important}
+body.pp #h57 nav.tabs,body.pp #h57 .tabs{background:#38205f!important}
+body.pd #h57 nav.tabs,body.pd #h57 .tabs{background:#eef6fc!important}
+
+/* v63b: الشريط السفلي مثبّت على حافة الشاشة بشكل صريح، والمحتوى بيسكرول فوقه لا تحته */
+#h57bar{position:fixed!important;inset:auto 0 0 0!important;top:auto!important;bottom:0!important;
+  transform:none!important;margin:0!important}
+body.adkopen #app,body.h57off #app{padding-bottom:calc(var(--barh,95px) + 14px)!important}
+
+/* v63c: لوحة الألوان فوق شريط المصحف/القارئ السفلي — إغلاقها ما ينقصّ ولا ينغطّى */
+#h58sh{z-index:10050!important}
+#h58sh .bd{padding-bottom:calc(env(safe-area-inset-bottom) + 12px)}
+html.rd #h58sh .bd{margin-bottom:var(--barh,0px)!important}
+
+/* v64: ظل خفيف على الكتابة الذهبية والرموز الذهبية — يفصلها عن اللي تحتها حتى لو كانت فوق ذهبي */
+body.pg #h57 .brand b,body.pg #h57 .ct,body.pg #h57 .tab.on,body.pg #h57 .tab.on span,
+body.pg #h57 .palp,body.pg #h57 .palp span,body.pg #h57 .menu,body.pg #h57 .date,
+body.pg #h57bar button.on,body.pg #h58sh h4,body.pg #h58sh .sw button.on,
+body.pp #h57 .brand b,body.pp #h57 .ct,body.pp #h57 .tab.on,body.pp #h57 .palp,
+body.pp #h57 .menu,body.pp #h57bar button.on,body.pp #h58sh h4,
+body.pn #h57 .brand b,body.pn #h57 .ct,body.pn #h57 .tab.on,body.pn #h57 .palp,
+body.pn #h57 .menu,body.pn #h57bar button.on,body.pn #h58sh h4{
+  text-shadow:0 1px 2px rgba(0,0,0,.45),0 0 6px rgba(0,0,0,.22)}
+body.pg #h57 .menu svg,body.pg #h57 .tab.on svg,body.pg #h57bar button.on svg,
+body.pp #h57 .menu svg,body.pp #h57 .tab.on svg,body.pp #h57bar button.on svg,
+body.pn #h57 .menu svg,body.pn #h57 .tab.on svg,body.pn #h57bar button.on svg{
+  filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.5))}
+
+/* v65L: zero state of the tasbih counter — «٠ من ٣٣» on one line instead of a lone dot */
+#h57tas .counter.zero .num{font:700 40px/1.2 Cairo,system-ui,sans-serif;letter-spacing:0;white-space:nowrap;margin-bottom:2px}
+#h57tas .counter.zero .of{display:none}
+

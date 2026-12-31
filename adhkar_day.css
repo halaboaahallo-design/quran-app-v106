@@ -1,0 +1,120 @@
+/* v63 (مسودة) — أذكار اليوم */
+.adk .sech{display:none}
+.adkslots{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}
+.adkslot{font:600 11px/1.5 Cairo;color:var(--ink,#fff);background:rgba(127,127,127,.16);
+  border:1px solid var(--gold,#e8ba4b);border-radius:10px;padding:4px 8px;
+  display:flex;flex-direction:column;align-items:center;gap:1px}
+.adkslot b{font:500 10px/1.4 Cairo;color:var(--ink,#fff);opacity:.9}
+.adkslot.on{color:#0a2b1d;background:var(--gold,#e8ba4b);border-color:var(--gold,#e8ba4b)}
+.adkslot.on b{color:#0a2b1d;opacity:.95}
+.adklv{display:flex;gap:8px;margin:12px 0 6px}
+.adklv button{flex:1;font:700 13px/1 Cairo;color:var(--ink,#fff);background:rgba(127,127,127,.14);
+  border:1px solid var(--gold,#e8ba4b);border-radius:12px;padding:11px 6px}
+.adklv button.on{background:var(--gold,#e8ba4b);color:#0a2b1d;border-color:var(--gold,#e8ba4b)}
+.adkitem .adkx{font-family:Hafs,Cairo,serif;font-size:19px;line-height:1.95;text-align:right;white-space:normal}
+.adkf{display:flex;justify-content:space-between;gap:10px;margin-top:8px;
+  font:500 10.5px/1.6 Cairo;color:var(--ink,#fff);opacity:.88;flex-wrap:wrap}
+
+/* البطاقة لها ارتفاع ثابت، فأزرار الشبكة ما بتتحرك بين الفترات. أطول ذكر في المجموعة بيوصل ١٦٠px،
+   فالثابت ١٦٠، والنص الأقصر بيتوسّط. ولا نص بينقص: لو تجاوز، ينزل حجم خطه درجة درجة لحد ما يدخل. */
+#h57 .dua{height:160px!important;min-height:160px!important;max-height:160px!important;
+  display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+#h57 .dua .tick{overflow:hidden!important}
+
+/* الشريطين: نفس الارتفاع ونفس الإيقاع */
+#h57 #dua,#h57 #dhikr{height:86px!important;min-height:86px!important;max-height:86px!important;
+  display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+#h57 #dhikr{cursor:pointer}
+#h57 #dhikr .dt{font-size:18px!important;line-height:1.7!important;text-align:center}
+#h57 #dua .dt{font-size:18px!important;line-height:1.7!important;text-align:center}
+#h57 #dua .dl,#h57 #dhikr .dl{font-size:10.5px!important;opacity:.8}
+#h57 #dua .dr,#h57 #dhikr .dr{font-size:9.5px!important;opacity:.7;text-align:center}
+
+/* توفير المساحة حتى لا تنزل البلاطات: هيدر أقصر، فراغات أضيق، وحشوة أعلى أقل */
+#h57{gap:7px!important;padding-top:calc(env(safe-area-inset-top) + 10px)!important}
+#h57 .hd{height:34px!important}
+#h57 #dua .dt,#h57 #dhikr .dt{font-size:18px!important;line-height:1.7!important;flex:0 0 auto!important}
+#h57 #dua .dl,#h57 #dhikr .dl{font-size:10.5px!important;flex:0 0 auto!important}
+#h57 #dua .dr,#h57 #dhikr .dr{font-size:9.5px!important;flex:0 0 auto!important}
+
+/* خيار مضغوط لشريط الذكر: سطر واحد بلا سطر مصدر، والدعاء يبقى كما هو */
+body.adkcompact #h57 #dhikr{height:44px!important;min-height:44px!important;max-height:44px!important;
+  flex-direction:row!important;align-items:center!important;gap:8px!important;padding:0 12px!important}
+body.adkcompact #h57 #dhikr .dl{order:2;flex:0 0 auto;font-size:10px!important;opacity:.85}
+body.adkcompact #h57 #dhikr .tick{order:1;flex:1 1 auto;margin:0!important;overflow:hidden!important}
+body.adkcompact #h57 #dhikr .dt{font-size:17px!important;line-height:1.4!important;white-space:nowrap!important;
+  overflow:hidden!important;text-overflow:ellipsis!important;text-align:right!important}
+body.adkcompact #h57 #dhikr .dr{display:none!important}
+
+/* شريط الذكر: النص كامل بلا قص — بلا سطر مصدر، وحجم الخط بينزل لحد ما يدخل */
+#h57 #dhikr{padding-top:4px!important;padding-bottom:4px!important}
+#h57 #dhikr .tick{flex:0 0 auto!important;overflow:visible!important;padding:0!important;margin:0!important}
+#h57 #dhikr .dt{flex:0 0 auto!important;display:block!important}
+#h57 #dhikr .dr{display:none!important}
+#h57 #dhikr .dl{flex:0 0 auto!important}
+
+/* البلاطة ما تصغر تحت مقاس يضبط النص (٣٦٠×٦٤٠ كانت تصير ٧٧×٨٨ والنص بيطلع برّا البطاقة).
+   المقاس ثابت ١٢١×١٣٨ متل ٨٠٠، وعلى الشاشات القصيرة الشبكة بتمشي بالتمرير. */
+#h57 .grid{grid-template-columns:repeat(2,121px)!important;grid-auto-rows:138px!important;
+  column-gap:12px!important;row-gap:8px!important}
+#h57 .card .ct{font-size:13.5px!important;bottom:10px!important}
+
+/* على الشاشات القصيرة: صفّين كاملين بالضبط، والباقي بالتمرير — ما في بطاقة مقصوصة عند الوقوف */
+@media (max-height:700px){
+  #h57 .grid{max-height:290px!important;padding-bottom:0!important;align-content:start!important}
+}
+
+/* شاشة الأذكار بتاخد أخضر الرئيسية نفسها بدل الأخضر القديم الغامق (#0b3d2a) */
+body.adkopen{background:var(--g1)!important}
+body.adkopen #app{background:transparent!important}
+body.adkopen #app .card{background:var(--card,#0c6236)!important;border-color:rgba(232,186,75,.50)!important}
+body.adkopen #app .adklv button:not(.on){color:var(--ink,#fff)!important;background:rgba(127,127,127,.14)!important}
+body.adkopen #app .adklv button.on{color:#0a2b1d!important}
+
+/* سطر المصدر والعدد داخل بطاقة الذكر: تباين كافٍ على الأخضر الجديد */
+body.adkopen #app .adkf{color:var(--ink,#fff)!important;opacity:.9!important}
+body.adkopen #app .adkf span{opacity:1!important}
+
+/* الثيم النهاري الفاتح: البطاقة بيضاء والشرائح فاتحة، فالنص غامق */
+body.adkopen.pd #app .card{background:var(--card,#ffffff)!important;border-color:rgba(166,124,31,.45)!important}
+body.adkopen.pd .adkslot{background:rgba(255,255,255,.85)!important}
+body.adkopen.pd .adkslot:not(.on){border-color:rgba(166,124,31,.55)!important}
+body.adkopen.pd .adklv button:not(.on){background:rgba(255,255,255,.85)!important}
+body.adkopen.pe #app .card{background:rgba(255,255,255,.82)!important}
+
+/* نهاري: الشريحة/الزر المختار بذهبي أفتح مع نص غامق (٨.٤:١) والعنوان بذهبي أغمق */
+body.adkopen.pd .adkslot.on,body.adkopen.pd .adklv button.on{
+  background:#e8ba4b!important;border-color:#c9a43c!important;color:#0a2b1d!important}
+body.adkopen.pd .adkslot.on b{color:#0a2b1d!important}
+body.adkopen.pd #app h3{color:#6f5316!important}
+
+/* عنوان الشريطين (ذكر هذه الفترة / دعاء اليوم) وسطر المصدر: أبيض كامل بدل الذهبي بشفافية.
+   على البطاقة #0c6236 الأبيض = ٧.٥:١ (كان الذهبي ٠.٨ = ٤.٠٣:١) — بدون تغيير الأخضر أو الذهبي */
+#h57 #dhikr .dl,#h57 #dua .dl{color:var(--ink,#fff)!important;opacity:1!important;font-weight:600!important}
+#h57 #dua .dr{color:var(--ink,#fff)!important;opacity:.95!important}
+
+/* عنوان الشاشة: أبيض على البطاقة #0c6236 = ٧.٥٦:١ (كان ذهبي #f3d77a = ٤.٦٥:١) */
+body.adkopen #app h3{color:var(--ink,#fff)!important}
+body.adkopen.pd #app h3{color:#4a3708!important}
+
+/* v64: بطاقة شاشة الأذكار أغمق درجة واحدة من بطاقة الرئيسية كي يبقى عنوان «أذكار اليوم» ٧.١٦:١ */
+body.adkopen.pg{--card:#0c6537}
+body.pg.adkopen #app h3,body.pg.adkopen .adklv button.on,body.pg.adkopen .adkslot.on{
+  text-shadow:0 1px 2px rgba(0,0,0,.45)}
+
+/* v90cal: بطاقة تنبيهات التقويم آخر شاشة الأذكار — زر ذهبي مثل شريحة الدرجة المختارة،
+   وتحته الخطوات مرقّمة بالعربي. النص كلّه Cairo، والرقم ذهبي. */
+body.adkopen #app .adkcal{margin-top:16px!important}
+.adkcal .calh{font:700 15px/1.5 Cairo;color:var(--ink,#fff);margin:0 0 6px}
+.adkcal .calsub{font:500 12px/1.75 Cairo;color:var(--ink,#fff);opacity:.9;margin:0 0 12px}
+.adkcal .calbtn{display:block;width:100%;height:50px;min-height:50px;margin:0;padding:0 12px;
+  border-radius:14px;border:1px solid #c9a43c;background:#e8ba4b;color:#0a2b1d;
+  font:700 15px/1 Cairo;letter-spacing:normal;box-shadow:none;cursor:pointer}
+.adkcal .calbtn:active{background:#d8a83a}
+.adkcal .calsteps{list-style:none;margin:12px 0 0;padding:0}
+.adkcal .calsteps li{display:flex;gap:8px;font:500 12.5px/1.8 Cairo;color:var(--ink,#fff);
+  opacity:.95;margin:0 0 5px}
+.adkcal .calsteps li b{flex:0 0 auto;color:#f3d77a;font-weight:700}   /* ٥٫٠٥:١ على #0c6537 */
+body.adkopen.pd #app .adkcal .calsteps li b{color:#8a6516!important}   /* ٥٫٣١:١ على الأبيض */
+body.adkopen.pd #app .adkcal .calh,body.adkopen.pd #app .adkcal .calsub,
+body.adkopen.pd #app .adkcal .calsteps li{color:#14101f!important;opacity:1}
